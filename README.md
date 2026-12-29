@@ -34,6 +34,7 @@ corepack pnpm dev
 | `src/api/http.ts` | 可选 Axios 客户端：请求超时、取消、并发会话续期；只重试一次 GET/HEAD。 |
 | `src/stores/theme.ts`、`src/utils/storage.ts` | 校验并保存主题偏好；缓存支持命名空间和过期时间，不用于保存凭证。 |
 | `src/utils/export.ts` | CSV 转义、防公式前缀、文件下载。 |
+| `src/utils/timing.ts` | 防抖与节流：支持立即执行、最长等待、取消和立即刷新。 |
 | `src/compute/` | Worker 生命周期、可取消的整数金额汇总、WASM 与降级策略。 |
 
 ```ts

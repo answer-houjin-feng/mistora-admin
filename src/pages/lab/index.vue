@@ -4,6 +4,7 @@ import { Activity, Columns3, Database, Play, Search, Square, Zap } from '@lucide
 import { Button as AButton, Input as AInput, Select as ASelect } from 'ant-design-vue'
 import { GlassCard, VirtualTable } from '@mistora/ui'
 import { aggregateCents, type ComputeMode } from '@/compute'
+import { debounce } from '@/utils/timing'
 import PageHeading from '../shared/PageHeading.vue'
 import StatusBadge from '../shared/StatusBadge.vue'
 import { formatYuan } from '../shared/status'
@@ -26,12 +27,11 @@ type EngineRun =
 const keyword = ref('')
 const appliedKeyword = ref('')
 const segment = ref<string>()
-let keywordTimer: ReturnType<typeof setTimeout> | undefined
 const FILTER_DELAY = 200
-watch(keyword, value => {
-  clearTimeout(keywordTimer)
-  keywordTimer = setTimeout(() => { appliedKeyword.value = value }, FILTER_DELAY)
-})
+const applyKeyword = debounce((value: string) => {
+  appliedKeyword.value = value
+}, FILTER_DELAY)
+watch(keyword, applyKeyword)
 const segmentOptions = sampleSegments.map(value => ({ value, label: value }))
 const tableHost = ref<HTMLElement>()
 const renderedCount = ref(0)
@@ -77,7 +77,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  clearTimeout(keywordTimer)
+  applyKeyword.cancel()
   observer?.disconnect()
   controller?.abort()
   controller = undefined

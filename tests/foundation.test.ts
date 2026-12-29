@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useSessionStore } from '@/stores/session'
 import { useThemeStore } from '@/stores/theme'
 import { useOrdersStore } from '@/stores/orders'
+import { useTeamStore } from '@/stores/team'
 import { navigation } from '@/router/navigation'
 import { ordersCsv } from '@/utils/export'
 import { createCache } from '@/utils/storage'
@@ -27,6 +28,30 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   vi.unstubAllGlobals()
+})
+
+describe('成员写入权限', () => {
+  it('管理员可以新增、编辑和移除成员', () => {
+    const team = useTeamStore()
+    const member = team.save({ name: '测试成员', email: 'member@example.com', role: '访客' })
+    expect(team.members).toContainEqual(member)
+    team.save({ ...member, role: '管理员' })
+    expect(team.members.find(row => row.id === member.id)?.role).toBe('管理员')
+    team.remove(member.id)
+    expect(team.members.some(row => row.id === member.id)).toBe(false)
+  })
+
+  it.each(['新增', '编辑', '移除'])('切换为访客后不能%s成员', (action) => {
+    const team = useTeamStore()
+    const before = team.members.map(item => ({ ...item }))
+    useSessionStore().setRole('viewer')
+    expect(() => {
+      if (action === '新增') team.save({ name: '测试', email: 'test@example.com', role: '访客' })
+      if (action === '编辑') team.save({ ...before[0], name: '修改' })
+      if (action === '移除') team.remove(before[0].id)
+    }).toThrow('不能管理成员')
+    expect(team.members).toEqual(before)
+  })
 })
 
 describe('权限与订单', () => {

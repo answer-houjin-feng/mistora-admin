@@ -16,5 +16,5 @@ import PageHeading from '../shared/PageHeading.vue'
 <style scoped src="../shared/pages.css"></style>
 <style scoped>
 .missing-card { margin-top: 8px; }
-.missing-link { color: var(--mist-accent); font-weight: 650; }
+.missing-link { color: var(--ms-action); font-weight: 650; }
 </style>

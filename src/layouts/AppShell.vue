@@ -99,7 +99,7 @@ onUnmounted(() => {
     <button v-if="mobileOpen" class="mistora-drawer-scrim" aria-label="关闭导航" @click="mobileOpen = false" />
     <aside id="mistora-navigation" class="mistora-sidebar" aria-label="侧边栏">
       <div class="mistora-brand">
-        <RouterLink to="/" class="mistora-brand-link" aria-label="Mistora 数据概览" @click="mobileOpen = false">
+        <RouterLink to="/" class="mistora-brand-link" aria-label="Mistora. 经营工作台，数据概览" @click="mobileOpen = false">
           <img :src="logoUrl" width="42" height="42" alt="" />
           <span class="mistora-brand-copy">
             <strong>Mistora<span>.</span></strong>
@@ -132,9 +132,10 @@ onUnmounted(() => {
       </nav>
 
       <div class="mistora-account">
-        <button type="button" class="mistora-account-button" :title="collapsed ? '切换演示角色' : undefined" :aria-expanded="openMenu === 'account'" aria-label="切换演示角色" aria-controls="mistora-account-menu" @click="toggleMenu('account')">
+        <button type="button" class="mistora-account-button" :title="collapsed ? '切换演示角色' : undefined" :aria-expanded="openMenu === 'account'" :aria-controls="openMenu === 'account' ? 'mistora-account-menu' : undefined" @click="toggleMenu('account')">
           <span class="mistora-avatar" aria-hidden="true">{{ session.name.slice(0, 1) }}</span>
           <span class="mistora-account-copy"><strong>{{ session.name }}</strong><small>{{ session.role === 'admin' ? '管理员' : '访客' }}</small></span>
+          <span class="mistora-sr-only">切换演示角色</span>
           <ChevronsUpDown class="mistora-account-arrow" />
         </button>
         <Transition name="mistora-pop">
@@ -156,8 +157,8 @@ onUnmounted(() => {
           <span class="mistora-breadcrumb-root">工作台</span><span class="mistora-breadcrumb-divider" aria-hidden="true">/</span><strong>{{ currentPage }}</strong>
         </div>
         <div class="mistora-top-actions">
-          <button class="mistora-search-button" type="button" aria-label="搜索页面、订单或成员，快捷键 Control 或 Command 加 K" @click="showCommand">
-            <Search /><span>搜索</span><kbd><Command /> K</kbd>
+          <button class="mistora-search-button" type="button" aria-keyshortcuts="Control+k Meta+k" @click="showCommand">
+            <Search /><span>搜索<span class="mistora-sr-only">页面、订单或成员</span></span><kbd aria-hidden="true"><Command /> K</kbd>
           </button>
           <span class="mistora-action-divider" aria-hidden="true" />
           <button class="mistora-icon-button mistora-top-icon" type="button" :aria-label="theme.config.mode === 'dark' ? '切换浅色模式' : '切换深色模式'" :title="theme.config.mode === 'dark' ? '切换浅色模式' : '切换深色模式'" @click="theme.toggleMode()">

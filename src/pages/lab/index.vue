@@ -186,7 +186,7 @@ function engineNote(mode: ComputeMode) {
         <article v-for="engine in ENGINES" :key="engine.mode" class="engine">
           <div class="engine-top">
             <div><h3>{{ engine.label }}</h3><p>{{ engine.description }}</p></div>
-            <a-button size="small" :disabled="running" :aria-label="`运行 ${engine.label}`" @click="runBenchmarks([engine.mode])">运行</a-button>
+            <a-button size="small" :disabled="running" :aria-label="`运行 ${engine.label}`" @click="runBenchmarks([engine.mode])"><span class="button-icon">运行</span></a-button>
           </div>
           <strong class="engine-time numeric">{{ resultFor(engine.mode) ? `${msFormat.format(resultFor(engine.mode)!.elapsedMs)} ms` : '—' }}</strong>
           <div class="engine-bar" aria-hidden="true"><i :style="{ width: `${longestTime > 0 ? ((resultFor(engine.mode)?.elapsedMs ?? 0) / longestTime) * 100 : 0}%` }"></i></div>

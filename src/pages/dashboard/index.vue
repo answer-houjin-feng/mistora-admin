@@ -179,7 +179,7 @@ onUnmounted(() => {
               :key="arc.label"
               type="button"
               :aria-pressed="activeChannel === arc.label"
-              :aria-label="`${arc.label}，${arc.orders} 笔订单，占 ${arc.share.toFixed(1)}%`"
+              :aria-label="`${arc.label} ${arc.share.toFixed(1)}%，${arc.orders} 笔订单`"
               @click="activeChannel = activeChannel === arc.label ? null : arc.label"
             ><i :style="{ background: arc.color }" /><span>{{ arc.label }}</span><strong>{{ arc.share.toFixed(1) }}%</strong></button>
           </div>

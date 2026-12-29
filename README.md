@@ -51,17 +51,7 @@ export function listOrders(signal: AbortSignal) {
 
 ## 组件库如何接入
 
-此仓库通过 `@mistora/ui` 的公开入口和 `@mistora/ui/style.css` 引入组件，并用 `@mistora/ui/catalog` 展示发行包中的组件清单，不读取其他仓库的源码。npm 正式发布前，`vendor/` 随仓库提供由 `npm pack` 生成的 MIT 发行包。独立安装时请保留它及锁文件。
-
-如需联调同级的 `mistora-ui` 仓库，可在组件库安装依赖后从本仓库执行：
-
-```sh
-(cd ../mistora-ui && npm pack --pack-destination ../mistora-admin/vendor)
-corepack pnpm add ./vendor/mistora-ui-0.2.0.tgz
-corepack pnpm build
-```
-
-发布新版本时替换文件名中的版本。正式 npm 发布且确认包归属后，改用 `pnpm add @mistora/ui@<已发布版本>`，删除不再引用的旧压缩包并更新锁文件。
+组件库由 npm 安装，版本固定在 `package.json` 和 `pnpm-lock.yaml`。业务页面从 `@mistora/ui` 导入组件，入口加载 `@mistora/ui/style.css`，组件目录使用 `@mistora/ui/catalog`。升级时用 `corepack pnpm add --save-exact @mistora/ui@版本号` 指定已发布版本，然后运行下方检查。
 
 ## 验证与部署
 
@@ -82,6 +72,12 @@ corepack pnpm test:e2e
 ## 参与开发
 
 新页面放在 `src/pages/`，在 `src/router/navigation.ts` 配置名称与权限，在 `src/router/index.ts` 注册异步页面。用 `src/stores/session.ts` 声明权限，并在业务操作入口复核。请同时覆盖管理员与访客路径，新增交互时在 `e2e/` 补充浏览器用例。
+
+## 依赖兼容与许可
+
+本仓库用 pnpm 对 Ant Design Vue 4.2.6 应用[无障碍补丁](./patches/ant-design-vue@4.2.6.patch)，修正下拉框的展开状态、弹层引用和分页选择器的名称。补丁遵循 [Ant Design Vue 的 MIT 许可](./patches/ant-design-vue.LICENSE)。升级 Ant Design Vue 时请复测下拉框，再决定是否移除补丁。
+
+部署管理端时请保留构建目录下的 `third-party-licenses.md`，其中包含 [Ant Design Icons](https://github.com/ant-design/ant-design-icons/blob/master/LICENSE) 的 MIT 声明。
 
 ## License
 

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 test('订单筛选、CSV 内容、详情深链与状态变更使用相同数据', async ({ page }) => {
   await page.goto('/#/orders')
-  const details = page.getByRole('button', { name: /^查看订单 / })
+  const details = page.getByRole('button', { name: /^查看订单详情 / })
   const id = (await details.first().getAttribute('aria-label'))!.split(' ').at(-1)!
   await page.getByPlaceholder('搜索订单编号、客户或商品').fill(id)
   await page.getByRole('button', { name: /查\s*询/ }).click()
@@ -70,6 +70,8 @@ test('ProTable 的作用域插槽、原生表单和抽屉可联动', async ({ pa
 
 test('外观实时生效、刷新保留、可下载并恢复默认', async ({ page }) => {
   await page.goto('/#/settings')
+  await expect(page.getByRole('slider', { name: '背景模糊' })).toBeVisible()
+  await expect(page.getByRole('slider', { name: '不透明度' })).toBeVisible()
   await page.getByRole('button', { name: '深色', exact: true }).click()
   await page.getByRole('button', { name: '湖水青' }).click()
   await page.getByRole('switch', { name: '磨砂玻璃' }).click()
@@ -82,4 +84,19 @@ test('外观实时生效、刷新保留、可下载并恢复默认', async ({ pa
   expect(config).toMatchObject({ mode: 'dark', accent: '#168C9A', glass: false })
   await page.getByRole('button', { name: '恢复默认' }).click()
   await expect(page.locator('.mist-root')).toHaveAttribute('data-theme', 'light')
+})
+
+test('键盘展开和收起下拉框时，输入框指向真实的选项列表', async ({ page }) => {
+  await page.goto('/#/lab')
+  const input = page.getByRole('combobox', { name: '筛选样本级别' })
+  await expect(input).toHaveAttribute('aria-expanded', 'false')
+  await input.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-expanded', 'true')
+  const list = page.getByRole('listbox')
+  await expect(list).toHaveAttribute('id', (await input.getAttribute('aria-controls'))!)
+  await expect(list.getByRole('option').first()).toHaveAttribute('aria-selected', /true|false/)
+  await input.press('Escape')
+  await expect(input).toHaveAttribute('aria-expanded', 'false')
+  await expect(input).not.toHaveAttribute('aria-controls')
+  await expect(input).not.toHaveAttribute('aria-activedescendant')
 })

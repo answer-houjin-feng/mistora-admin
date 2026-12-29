@@ -11,7 +11,7 @@ export interface ThemeConfig {
 }
 
 const defaults: ThemeConfig = {
-  mode: 'light', accent: '#386DF5', glass: true, blur: 22, opacity: 0.68,
+  mode: 'light', accent: '#315FD9', glass: true, blur: 22, opacity: 0.68,
 }
 
 const cache = createCache('mistora:v1')

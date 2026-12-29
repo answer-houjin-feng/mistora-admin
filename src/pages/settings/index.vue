@@ -13,7 +13,7 @@ const modeOptions = [
   { value: 'dark', label: '深色', icon: Moon },
 ] as const
 const accents = [
-  { name: '鸢尾蓝', value: '#386DF5' },
+  { name: '鸢尾蓝', value: '#315FD9' },
   { name: '夜空紫', value: '#986BE8' },
   { name: '湖水青', value: '#168C9A' },
   { name: '苔绿', value: '#348465' },
@@ -119,11 +119,11 @@ function downloadTheme() {
           <div class="sliders">
             <div class="slider">
               <span>背景模糊</span><output for="settings-blur">{{ theme.config.blur }} px</output>
-              <a-slider id="settings-blur" aria-label="背景模糊" :value="theme.config.blur" :min="0" :max="36" :disabled="!theme.config.glass" @update:value="updateBlur" />
+              <a-slider id="settings-blur" aria-label-for-handle="背景模糊" :value="theme.config.blur" :min="0" :max="36" :disabled="!theme.config.glass" @update:value="updateBlur" />
             </div>
             <div class="slider">
               <span>不透明度</span><output for="settings-opacity">{{ opacityPercent }}%</output>
-              <a-slider id="settings-opacity" aria-label="不透明度" :value="opacityPercent" :min="40" :max="100" :disabled="!theme.config.glass" @update:value="updateOpacity" />
+              <a-slider id="settings-opacity" aria-label-for-handle="不透明度" :value="opacityPercent" :min="40" :max="100" :disabled="!theme.config.glass" @update:value="updateOpacity" />
             </div>
           </div>
         </GlassCard>

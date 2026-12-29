@@ -5,7 +5,7 @@ test('切换报表周期、渠道明细与趋势图键盘查看', async ({ page 
   await page.getByRole('button', { name: /近 7 天/ }).click()
   await page.getByRole('button', { name: '近 30 天', exact: true }).click()
   await expect(page.locator('[aria-controls="dashboard-ranges"]')).toContainText('近 30 天')
-  const channel = page.getByRole('button', { name: /官方网站，/ })
+  const channel = page.getByRole('button', { name: /^官方网站 .*%/ })
   await channel.click()
   await expect(channel).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.dashboard-donut-center')).toContainText('官方网站')
@@ -29,7 +29,7 @@ test('切换到访客：离开成员管理、阻止深链访问，并同步命�
   await search.press('Enter')
   await expect(page).toHaveURL(/#\/orders$/)
   await expect(page.getByRole('button', { name: '导出订单' })).toHaveCount(0)
-  await page.getByRole('button', { name: /^查看订单 / }).first().click()
+  await page.getByRole('button', { name: /^查看订单详情 / }).first().click()
   await expect(page.getByText('订单详情', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '保存状态' })).toHaveCount(0)
 })
@@ -52,16 +52,24 @@ test('九十天报表在窄卡片中不截断金额，日期刻度不重叠', as
   await page.locator('[aria-controls="dashboard-ranges"]').click()
   await page.getByRole('button', { name: '近 90 天', exact: true }).click()
   await expect(page.locator('#dashboard-ranges')).toHaveCount(0)
-  for (const width of [320, 681, 841, 971, 1440]) {
+  for (const width of [320, 390, 681, 841, 971, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await expect.poll(() => page.evaluate(() => {
       const amounts = [...document.querySelectorAll('.dashboard-kpi-value')]
       const ticks = [...document.querySelectorAll('.dashboard-plot-labels span')]
         .map(element => element.getBoundingClientRect()).filter(rect => rect.width > 0)
       return {
-        fits: amounts.length === 4 && amounts.every(item => item.scrollWidth <= item.clientWidth),
+        count: amounts.length,
+        overflow: amounts.filter(item => item.scrollWidth > item.clientWidth).map(item => ({
+          amount: item.textContent, width: item.clientWidth, required: item.scrollWidth, font: getComputedStyle(item).font,
+        })),
         legible: ticks.length > 1 && ticks.every((tick, index) => index === 0 || tick.left >= ticks[index - 1].right),
       }
-    }), { message: `视口宽度：${width}` }).toEqual({ fits: true, legible: true })
+    }), { message: `视口宽度：${width}` }).toEqual({ count: 4, overflow: [], legible: true })
   }
+  await page.setViewportSize({ width: 320, height: 900 })
+  await page.addStyleTag({ content: '.dashboard-kpi-value { font-family: monospace }' })
+  await expect.poll(() => page.locator('.dashboard-kpi-value').evaluateAll(items =>
+    items.map(item => item.scrollWidth <= item.clientWidth),
+  )).toEqual([true, true, true, true])
 })

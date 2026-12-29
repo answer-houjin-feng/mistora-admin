@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.96.0",
-    "@mistora/ui": "file:vendor/mistora-ui-0.2.0.tgz",
+    "@mistora/ui": "0.2.1",
     "ant-design-vue": "4.2.6",
     "axios": "^1.23.0",
     "pinia": "^3.0.4",
@@ -37,6 +37,9 @@
     "wabt": "^1.0.39"
   },
   "pnpm": {
+    "patchedDependencies": {
+      "ant-design-vue@4.2.6": "patches/ant-design-vue@4.2.6.patch"
+    },
     "onlyBuiltDependencies": [
       "esbuild"
     ]

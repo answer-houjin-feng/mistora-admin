@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  ant-design-vue@4.2.6:
+    hash: cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f
+    path: patches/ant-design-vue@4.2.6.patch
+
 importers:
 
   .:
@@ -12,11 +17,11 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0(vue@3.5.48(typescript@5.9.3))
       '@mistora/ui':
-        specifier: file:vendor/mistora-ui-0.2.0.tgz
-        version: file:vendor/mistora-ui-0.2.0.tgz(ant-design-vue@4.2.6(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
+        specifier: 0.2.1
+        version: 0.2.1(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       ant-design-vue:
         specifier: 4.2.6
-        version: 4.2.6(vue@3.5.48(typescript@5.9.3))
+        version: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))
       axios:
         specifier: ^1.23.0
         version: 1.23.0
@@ -266,9 +271,8 @@ packages:
     peerDependencies:
       vue: '>=3.0.1'
 
-  '@mistora/ui@file:vendor/mistora-ui-0.2.0.tgz':
-    resolution: {integrity: sha512-YE3OvvBu4AvmfU8ns7QtWiIjtkIaa30airKuqGDDr4sC7Uym7TioCV7L5MOEX6a0fXMI3vmseQJaj2wl787oEQ==, tarball: file:vendor/mistora-ui-0.2.0.tgz}
-    version: 0.2.0
+  '@mistora/ui@0.2.1':
+    resolution: {integrity: sha512-z7mwnbKsrnqfeRS2QgaUCQw1JcCK46RTiPwcDqvTem2X+WKDP9lxWi1kkuOsuEAtP7S9mqX/+MszbHyJIaVyNQ==}
     peerDependencies:
       ant-design-vue: ^4.2.6
       vue: ^3.5.0
@@ -1283,10 +1287,10 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
-  '@mistora/ui@file:vendor/mistora-ui-0.2.0.tgz(ant-design-vue@4.2.6(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
+  '@mistora/ui@0.2.1(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       '@tanstack/vue-virtual': 3.14.4(vue@3.5.48(typescript@5.9.3))
-      ant-design-vue: 4.2.6(vue@3.5.48(typescript@5.9.3))
+      ant-design-vue: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))
       vue: 3.5.48(typescript@5.9.3)
 
   '@oxlint/binding-android-arm-eabi@1.99.0':
@@ -1621,7 +1625,7 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
-  ant-design-vue@4.2.6(vue@3.5.48(typescript@5.9.3)):
+  ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)):
     dependencies:
       '@ant-design/colors': 6.0.0
       '@ant-design/icons-vue': 7.0.1(vue@3.5.48(typescript@5.9.3))

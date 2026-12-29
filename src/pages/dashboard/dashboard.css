@@ -105,7 +105,7 @@
   border: 1px solid color-mix(in srgb, var(--kpi-color) 8%, transparent);
 }
 .dashboard-kpi-icon svg { width: 16px; height: 16px; stroke-width: 1.85; }
-.dashboard-kpi-value { grid-column: 1 / -1; position: relative; z-index: 1; margin-top: 9px; color: var(--ms-ink); font: 640 min(clamp(20px, 2.02vw, 29px), 14cqi)/1.08 var(--ms-ui-font); font-variant-numeric: tabular-nums; letter-spacing: -.039em; white-space: nowrap; }
+.dashboard-kpi-value { grid-column: 1 / -1; position: relative; z-index: 1; margin-top: 9px; color: var(--ms-ink); font: 640 min(clamp(20px, 2.02vw, 29px), 12cqi)/1.08 var(--ms-ui-font); font-variant-numeric: tabular-nums; letter-spacing: -.039em; white-space: nowrap; }
 .dashboard-kpi-foot { grid-area: 3 / 1 / 4 / -1; display: flex; align-items: center; gap: 7px; margin-top: 7px; position: relative; z-index: 1; }
 .dashboard-delta { display: flex; flex: none; align-items: center; gap: 3px; padding: 3px 5px; min-height: 19px; border-radius: 5px; color: #22664f; background: #50aa8423; font: 620 11px/1 var(--ms-ui-font); }
 .dashboard-delta.is-negative { color: #a13e60; background: #d66c8c20; }
@@ -114,10 +114,11 @@
 .dashboard-delta svg { width: 11px; height: 11px; stroke-width: 2.1; }
 .dashboard-kpi-compare { color: var(--ms-muted); font-size: 11px; white-space: nowrap; }
 .dashboard-spark { position: absolute; inset: auto 14px 14px auto; width: 29%; max-width: 84px; height: 29px; overflow: visible; pointer-events: none; }
-@container dashboard (width < 680px) {
+/* 给含币种、千分位与小数的金额保留足够的空间，兼容不同平台的数字字宽。 */
+@container dashboard (width < 740px) {
   .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container dashboard (width < 270px) {
+@container dashboard (width < 340px) {
   .dashboard-kpis { grid-template-columns: minmax(0, 1fr); }
 }
 @container dashboard-kpi (width < 215px) {
@@ -248,7 +249,7 @@
   .dashboard-heading { align-items: start; flex-direction: column; gap: 12px; }
   .dashboard-kpis { gap: 9px; }
   .dashboard-kpi { min-height: 112px; padding: 10px 12px; }
-  .dashboard-kpi-value { font-size: min(clamp(20px, 4.4vw, 27px), 14cqi); }
+  .dashboard-kpi-value { font-size: min(clamp(20px, 4.4vw, 27px), 12cqi); }
   .dashboard-charts { grid-template-columns: minmax(0, 1fr); }
   .dashboard-chart-card { min-height: 251px; }
   .dashboard-channels { min-height: 238px; }

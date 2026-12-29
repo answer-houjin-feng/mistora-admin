@@ -174,7 +174,7 @@ async function downloadOrders() {
           <template v-else-if="column.dataIndex === 'amount'"><span class="numeric">{{ formatYuan(record.amount) }}</span></template>
           <template v-else-if="column.dataIndex === 'status'"><StatusTag :status="record.status" :statuses="orderStatusTags" /></template>
           <template v-else-if="column.key === 'action'">
-            <Button type="link" size="small" :aria-label="`查看订单 ${record.id}`" @click="openDetail(record.id)">
+            <Button type="link" size="small" :aria-label="`查看订单详情 ${record.id}`" @click="openDetail(record.id)">
               <span class="button-icon">详情<ArrowUpRight /></span>
             </Button>
           </template>

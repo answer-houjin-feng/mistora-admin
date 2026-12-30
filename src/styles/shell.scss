@@ -1,0 +1,139 @@
+@use './shell-base';
+@use './sidebar';
+@use './topbar';
+@use './popovers';
+@use './breakpoints' as bp;
+
+@media (min-width: bp.$shell-desktop-min) {
+  .is-collapsed .mistora-brand {
+    flex-direction: column;
+    padding-inline: 0;
+    gap: 12px;
+  }
+
+  .is-collapsed .mistora-brand-copy,
+  .is-collapsed .mistora-nav-label,
+  .is-collapsed .mistora-nav-link span,
+  .is-collapsed .mistora-account-copy,
+  .is-collapsed .mistora-account-arrow {
+    display: none;
+  }
+
+  .is-collapsed .mistora-nav {
+    margin-top: 22px;
+  }
+
+  .is-collapsed .mistora-nav-group + .mistora-nav-group {
+    margin-top: 15px;
+  }
+
+  .is-collapsed .mistora-nav-link,
+  .is-collapsed .mistora-account-button {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .is-collapsed .mistora-nav-link.is-current::after {
+    right: 3px;
+  }
+}
+
+@media (max-width: bp.$shell-compact-max) {
+  .mistora-shell {
+    --ms-gap: 13px;
+    --ms-sidebar-width: 199px;
+  }
+}
+
+@media (max-width: bp.$shell-mobile-max) {
+  .mistora-shell,
+  .mistora-shell.is-collapsed {
+    --ms-gap: 11px;
+    display: block;
+  }
+
+  .mistora-sidebar {
+    position: fixed;
+    inset: var(--ms-gap) auto var(--ms-gap) var(--ms-gap);
+    height: auto;
+    width: min(250px, calc(100vw - 45px));
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(calc(-100% - 15px));
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+
+  .is-drawer-open .mistora-sidebar {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .mistora-drawer-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    border: 0;
+    background: #111d3c55;
+  }
+
+  .mistora-drawer-close,
+  .mistora-mobile-menu {
+    display: inline-grid;
+  }
+
+  .mistora-collapse,
+  .mistora-breadcrumb-icon {
+    display: none;
+  }
+
+  .mistora-topbar {
+    min-height: 52px;
+    padding: 6px 9px;
+  }
+
+  .mistora-page {
+    padding: 20px 2px 6px;
+  }
+}
+
+@media (max-width: bp.$shell-narrow-max) {
+  .mistora-breadcrumb {
+    gap: 6px;
+  }
+
+  .mistora-top-actions {
+    gap: 3px;
+  }
+
+  .mistora-search-button {
+    justify-content: center;
+    min-width: 33px;
+    padding: 0;
+
+    > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .mistora-search-button kbd,
+  .mistora-action-divider,
+  .mistora-breadcrumb-root,
+  .mistora-breadcrumb-divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mistora-shell *,
+  .mistora-shell *::before,
+  .mistora-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,19 @@
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin centered-row($gap) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin backdrop($filter) {
+  -webkit-backdrop-filter: $filter;
+  backdrop-filter: $filter;
+}

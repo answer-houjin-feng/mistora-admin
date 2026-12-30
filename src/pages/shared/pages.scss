@@ -1,0 +1,123 @@
+.workspace-page {
+  color: var(--mist-text);
+  min-width: 0;
+  animation: workspace-reveal .38s cubic-bezier(.2, .65, .3, 1) both;
+}
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-pad {
+  padding: clamp(15px, 2.4vw, 25px);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  h2 {
+    margin: 0;
+    color: var(--mist-text);
+    font-size: 17px;
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--mist-muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+}
+
+.button-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.soft-divider {
+  border: 0;
+  border-top: 1px solid var(--mist-border);
+  margin: 0;
+}
+
+.drawer-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin: 0 0 6px;
+  color: var(--mist-text);
+}
+
+.table-area :deep(.ant-table),
+.table-area :deep(.ant-table-cell),
+.table-area :deep(.ant-table-cell-fix-right),
+.table-area :deep(.ant-table-cell-fix-left) {
+  background: transparent;
+}
+
+.table-area :deep(.ant-table-thead > tr > th) {
+  background: var(--mist-soft);
+  color: var(--mist-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table-area :deep(.ant-table-tbody > tr > td),
+.table-area :deep(.ant-table-thead > tr > th) {
+  border-color: var(--mist-border);
+}
+
+.table-area :deep(.ant-table-tbody > tr.ant-table-row:hover > td) {
+  background: var(--mist-soft);
+}
+
+.table-area :deep(.ant-pagination) {
+  margin: 15px 0 0;
+}
+
+.table-area :deep(.ant-table-tbody > tr > td) {
+  color: var(--mist-text);
+}
+
+@keyframes workspace-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-page {
+    animation: none;
+  }
+}

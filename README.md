@@ -73,6 +73,12 @@ corepack pnpm test:e2e
 
 新页面放在 `src/pages/`，在 `src/router/navigation.ts` 配置名称与权限，在 `src/router/index.ts` 注册异步页面。用 `src/stores/session.ts` 声明权限，并在业务操作入口复核。请同时覆盖管理员与访客路径，新增交互时在 `e2e/` 补充浏览器用例。
 
+### 样式开发
+
+应用布局从 `src/styles/shell.scss` 引入，概览页从 `src/pages/dashboard/dashboard.scss` 引入。页面通用样式保存在 `src/pages/shared/pages.scss`，通过 `<style scoped lang="scss" src="../shared/pages.scss">` 在各页面保持作用域隔离。各页面的局部样式使用 `<style scoped lang="scss">`。
+
+断点和复用规则放在 `src/styles/_breakpoints.scss` 与 `src/styles/_mixins.scss`，通过 Sass 的 `@use` 按需引入。运行时主题继续使用 CSS 变量，第三方库和 `@mistora/ui` 的成品 CSS 从 `src/main.ts` 引入。
+
 ## 依赖兼容与许可
 
 本仓库用 pnpm 对 Ant Design Vue 4.2.6 应用[无障碍补丁](./patches/ant-design-vue@4.2.6.patch)，修正下拉框的展开状态、弹层引用和分页选择器的名称。补丁遵循 [Ant Design Vue 的 MIT 许可](./patches/ant-design-vue.LICENSE)。升级 Ant Design Vue 时请复测下拉框，再决定是否移除补丁。

@@ -1,0 +1,21 @@
+// 稳定视口断点。运行时主题仍走 CSS 自定义变量。
+$shell-desktop-min: 841px;
+$shell-compact-max: 1100px;
+$shell-mobile-max: 840px;
+$shell-narrow-max: 520px;
+
+$dashboard-wide-min: 1150px;
+$dashboard-charts-max: 1115px;
+$dashboard-stack-max: 680px;
+$dashboard-tight-max: 380px;
+
+$page-heading-max: 600px;
+$orders-metrics-max: 585px;
+$team-stack-max: 800px;
+$team-member-max: 480px;
+$catalog-stack-max: 680px;
+$catalog-compact-max: 460px;
+$components-stack-max: 870px;
+$lab-engines-max: 780px;
+$lab-search-max: 450px;
+$settings-stack-max: 820px;

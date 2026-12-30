@@ -1,0 +1,227 @@
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+  gap: 13px;
+}
+
+.dashboard-chart-card {
+  position: relative;
+  min-height: 278px;
+  padding: 17px 16px 13px;
+}
+
+.dashboard-panel-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 9px;
+
+  h2 {
+    margin: 0;
+    font: 650 16px/1.35 var(--ms-ui-font);
+    color: var(--ms-ink);
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--ms-muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+.dashboard-trend {
+  margin-top: 21px;
+}
+
+.dashboard-trend-key {
+  display: flex;
+  gap: 14px;
+  position: absolute;
+  inset: 21px 17px auto auto;
+  color: var(--ms-muted);
+  font-size: 12px;
+  font-weight: 550;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
+
+.dashboard-trend-key i,
+.dashboard-chart-tooltip i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dash-chart-blue);
+}
+
+.dashboard-trend-key span:nth-child(2) i,
+.dashboard-chart-tooltip span:nth-of-type(2) i {
+  background: var(--dash-chart-violet);
+}
+
+.dashboard-plot {
+  container: dashboard-plot / inline-size;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  grid-template-rows: 158px 22px;
+  column-gap: 8px;
+  padding-right: 15px;
+}
+
+.dashboard-plot-ticks {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: end;
+  margin-block: -6px;
+  color: var(--ms-muted);
+  font-size: 11px;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-plot-surface {
+  position: relative;
+  grid-column: 2;
+  outline: none;
+  cursor: crosshair;
+
+  &:focus-visible {
+    outline: 2px solid var(--ms-accent);
+    outline-offset: 6px;
+  }
+}
+
+.dashboard-trend-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dashboard-plot-grid {
+  stroke: var(--ms-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+
+  &:last-of-type {
+    stroke-dasharray: none;
+  }
+}
+
+.dashboard-series {
+  fill: none;
+  stroke: var(--dash-chart-blue);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+
+  &.is-previous {
+    stroke: var(--dash-chart-violet);
+    stroke-width: 1.8;
+  }
+}
+
+.dashboard-plot-labels {
+  container: dashboard-axis / inline-size;
+  grid-column: 2;
+  position: relative;
+  color: var(--ms-muted);
+  font-size: 11px;
+
+  span {
+    position: absolute;
+    top: 8px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+
+@container dashboard-axis (260px <= width < 440px) {
+  .dashboard-plot-labels .is-thinned {
+    display: none;
+  }
+}
+
+@container dashboard-axis (width < 260px) {
+  .dashboard-plot-labels .is-sparse {
+    display: none;
+  }
+}
+
+.dashboard-plot-guide {
+  position: absolute;
+  inset: 0 auto 0;
+  width: 1px;
+  pointer-events: none;
+  background: var(--ms-line);
+}
+
+.dashboard-plot-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ms-popup);
+  border-radius: 50%;
+  background: var(--dash-chart-blue);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  &.is-previous {
+    background: var(--dash-chart-violet);
+  }
+}
+
+.dashboard-chart-tooltip {
+  display: grid;
+  gap: 5px;
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: var(--active-point);
+  min-width: 128px;
+  padding: 9px;
+  transform: translateX(10px);
+  border: 1px solid var(--ms-rim);
+  border-radius: 8px;
+  background: var(--ms-popup);
+  color: var(--ms-ink);
+  box-shadow: var(--ms-shadow);
+  font-size: 11px;
+  pointer-events: none;
+  white-space: nowrap;
+
+  &.is-left {
+    transform: translateX(calc(-100% - 10px));
+  }
+}
+
+@container dashboard-plot (width < 305px) {
+  .dashboard-chart-tooltip,
+  .dashboard-chart-tooltip.is-left {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+.dashboard-chart-tooltip > strong {
+  font-size: 12px;
+}
+
+.dashboard-chart-tooltip span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--ms-muted);
+
+  b {
+    margin-inline-start: auto;
+    color: var(--ms-ink);
+  }
+}

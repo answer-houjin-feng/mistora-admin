@@ -1,0 +1,139 @@
+@use './mixins';
+
+.mistora-main {
+  min-width: 0;
+}
+
+.mistora-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px 10px 17px;
+  border-radius: 17px;
+}
+
+.mistora-breadcrumb,
+.mistora-top-actions {
+  display: flex;
+  align-items: center;
+}
+
+.mistora-breadcrumb {
+  gap: 11px;
+  color: var(--ms-muted);
+  font-size: 12px;
+  white-space: nowrap;
+
+  strong {
+    color: var(--ms-ink);
+    font-weight: 650;
+  }
+}
+
+.mistora-breadcrumb-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ms-action);
+  background: var(--ms-active);
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.8;
+  }
+}
+
+.mistora-breadcrumb-divider {
+  opacity: .55;
+}
+
+.mistora-top-actions {
+  gap: 7px;
+}
+
+.mistora-search-button {
+  @include mixins.centered-row(8px);
+  min-width: 168px;
+  height: 33px;
+  border: 1px solid var(--ms-line);
+  border-radius: 9px;
+  padding: 0 7px 0 9px;
+  color: var(--ms-muted);
+  background: var(--ms-soft);
+  cursor: pointer;
+  transition: background .18s;
+
+  &:hover {
+    background: var(--ms-control);
+  }
+
+  > svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.9;
+  }
+
+  > span {
+    flex: 1;
+    text-align: start;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+.mistora-shell kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--ms-line);
+  border-radius: 5px;
+  min-width: 18px;
+  height: 19px;
+  padding: 0 4px;
+  background: var(--ms-soft);
+  color: var(--ms-muted);
+  font: 600 11px/1 var(--ms-ui-font);
+
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.mistora-action-divider {
+  width: 1px;
+  height: 19px;
+  margin-inline: 4px 1px;
+  background: var(--ms-line);
+}
+
+.mistora-notifications {
+  position: relative;
+}
+
+.mistora-bell {
+  position: relative;
+
+  i {
+    position: absolute;
+    inset: 6px 7px auto auto;
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid var(--ms-popup);
+    border-radius: 50%;
+    background: #ec7a79;
+  }
+}
+
+.mistora-page {
+  min-width: 0;
+  padding: 26px 7px 9px;
+}

@@ -1,0 +1,133 @@
+.dashboard-channels {
+  container: dashboard-channels / inline-size;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-channel-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.15vw, 17px);
+}
+
+.dashboard-donut {
+  position: relative;
+  width: min(46%, 166px);
+  flex: none;
+  aspect-ratio: 1;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    circle {
+      transition: opacity .2s, stroke-dasharray .3s, stroke-dashoffset .3s;
+    }
+
+    circle.is-dimmed {
+      opacity: .24;
+    }
+  }
+}
+
+.dashboard-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  strong {
+    font: 640 clamp(21px, 2.15vw, 30px)/1 var(--ms-ui-font);
+    color: var(--ms-ink);
+    letter-spacing: -.044em;
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--ms-muted);
+  }
+}
+
+.dashboard-channel-legend {
+  flex: 1;
+  max-width: 157px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.dashboard .dashboard-channel-legend button {
+  display: grid;
+  grid-template-columns: 7px minmax(max-content, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 4px;
+  border: 1px solid transparent;
+  width: 100%;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ms-muted);
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dashboard-channel-legend button:hover {
+  background: var(--ms-hover);
+}
+
+.dashboard-channel-legend button[aria-pressed="true"] {
+  background: var(--ms-active);
+  color: var(--ms-ink);
+}
+
+.dashboard-channel-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dashboard-channel-legend strong {
+  color: var(--ms-ink);
+  font-weight: 620;
+}
+
+@container dashboard-channels (width < 275px) {
+  .dashboard-channel-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    justify-content: normal;
+    gap: 10px;
+  }
+
+  .dashboard-donut {
+    width: min(100%, 116px);
+    justify-self: center;
+  }
+
+  .dashboard-channel-legend {
+    max-width: none;
+  }
+}
+
+@container dashboard-channels (width < 235px) {
+  .dashboard-donut-center strong {
+    font-size: 19px;
+  }
+}
+
+@container dashboard-channels (width < 205px) {
+  .dashboard-channel-content {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 12px;
+  }
+}

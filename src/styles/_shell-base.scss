@@ -1,0 +1,107 @@
+@use './mixins';
+
+:root {
+  font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+.mistora-shell {
+  --ms-ink: #172640;
+  --ms-muted: #536683;
+  --ms-subtle: #687b98;
+  --ms-accent: var(--mist-accent, #4564d8);
+  --ms-action: color-mix(in srgb, var(--ms-accent) 65%, #1c2d62);
+  --ms-rim: #ffffffb8;
+  --ms-line: #6f84ad26;
+  --ms-soft: #f6faff70;
+  --ms-control: #f9fbff9c;
+  --ms-panel: var(--mist-surface, #f7faff9e);
+  --ms-popup: #f4f7ffee;
+  --ms-hover: #7f9bdd16;
+  --ms-active: color-mix(in srgb, var(--ms-accent) 12%, #edf3ff99);
+  --ms-shadow: 0 14px 36px #293d7410, 0 2px 5px #293d7407;
+  --ms-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ms-gap: 18px;
+  --ms-sidebar-width: 226px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--ms-sidebar-width) minmax(0, 1fr);
+  align-items: start;
+  min-height: 100dvh;
+  gap: var(--ms-gap);
+  padding: var(--ms-gap);
+  color: var(--ms-ink);
+}
+
+.mistora-shell,
+.mistora-shell *,
+.mistora-shell *::before,
+.mistora-shell *::after {
+  box-sizing: border-box;
+}
+
+.mistora-shell .ant-btn-link:not(.ant-btn-dangerous, :disabled) {
+  color: var(--ms-action);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.mistora-shell :is(.mistora-sidebar, .mistora-topbar) {
+  font-family: var(--ms-ui-font);
+}
+
+.mistora-shell :where(button, input):not(.ant-btn, .ant-switch, .ant-input, .ant-input-number-input, .ant-select-selection-search-input) {
+  font: inherit;
+}
+
+.mistora-shell :is(button, a, input):focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 3px;
+}
+
+.mist-root[data-theme="dark"] .mistora-shell {
+  --ms-ink: #ecf2ff;
+  --ms-muted: #a6b4d1;
+  --ms-subtle: #94a6c7;
+  --ms-action: color-mix(in srgb, var(--ms-accent) 32%, #d4dfff);
+  --ms-rim: #bbd1ff27;
+  --ms-line: #9cb6ed29;
+  --ms-soft: #adbff916;
+  --ms-control: #a4b9f51a;
+  --ms-panel: var(--mist-surface, #182541b8);
+  --ms-popup: #202e4af9;
+  --ms-hover: #aec5ff16;
+  --ms-active: color-mix(in srgb, var(--ms-accent) 25%, #263651);
+  --ms-shadow: 0 14px 36px #0003, 0 2px 5px #0002;
+  background-color: #141e38;
+  color-scheme: dark;
+}
+
+.mistora-wallpaper {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: #cedcf2 url("../assets/meridian.svg") center 57% / cover no-repeat;
+}
+
+.mist-root[data-theme="dark"] .mistora-wallpaper {
+  background-image: linear-gradient(138deg, #0a1632d9, #1e1634d9 56%, #101c39d9), url("../assets/meridian.svg");
+}
+
+.mistora-sidebar,
+.mistora-topbar {
+  border: 1px solid var(--ms-rim);
+  background: var(--ms-panel);
+  @include mixins.backdrop(blur(var(--mist-blur, 22px)) saturate(138%));
+  box-shadow: var(--ms-shadow);
+}

@@ -134,42 +134,205 @@ const roleTone = (role: MemberRole) => role === '管理员' ? 'blue' : 'neutral'
   </section>
 </template>
 
-<style scoped src="../shared/pages.css"></style>
-<style scoped>
-.team-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(224px,.38fr); gap:14px; align-items:start; }
-.member-head { align-items:center; }
-.member-head h2 { display:flex; align-items:center; gap:8px; }
-.member-count { font-size:11px; padding:2px 7px; border-radius:99px; background:var(--mist-soft); color:var(--mist-muted); }
-.member-search { width:min(100%,226px); }
-.member-list { list-style:none; margin:15px 0 0; padding:0; }
-.member-row { display:grid; grid-template-columns:auto minmax(0,1fr) max-content auto; gap:12px; align-items:center; border-top:1px solid var(--mist-border); padding:13px 0; }
-.member-row:last-child { padding-bottom:2px; }
-.member-avatar { width:38px; height:38px; border-radius:13px; display:grid; place-items:center; font-size:15px; font-weight:700; --avatar:#8995b7; background:linear-gradient(150deg,color-mix(in srgb,var(--avatar) 34%,transparent),color-mix(in srgb,var(--avatar) 10%,transparent)); color:var(--mist-text); }
-.member-avatar[data-tone="green"] { --avatar:#36b99c; }
-.member-avatar[data-tone="blue"] { --avatar:var(--mist-accent); }
-.identity { display:grid; gap:3px; min-width:0; }
-.identity strong { font-size:14px; }
-.identity span { display:flex; gap:5px; align-items:center; color:var(--mist-muted); font-size:12px; overflow-wrap:anywhere; }
-.identity svg { flex:none; }
-.member-actions { display:flex; }
-.member-actions :deep(button) { display:inline-grid; place-items:center; }
-.roles .panel-header { margin-top:12px; }
-.role-icon { display:grid; place-items:center; width:37px; height:37px; border-radius:12px; background:color-mix(in srgb,var(--mist-accent) 14%,transparent); color:var(--mist-accent); }
-.role-list { margin:12px 0 0; }
-.role-list > div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:11px 0; border-top:1px solid var(--mist-border); }
-.role-list > div:last-child { padding-bottom:0; }
-.role-list dt { font-size:13px; font-weight:650; }
-.role-list small { display:block; color:var(--mist-muted); font-size:11px; font-weight:400; margin-top:2px; }
-.role-list dd { margin:0; color:var(--mist-muted); white-space:nowrap; font-size:12px; }
-.feedback { font-size:12px; color:var(--mist-muted); margin:8px 0 0; }
-.feedback:empty { margin:0; }
-.member-form { padding-top:13px; }
-.team-empty { margin:30px 0; }
-@media (max-width:800px) { .team-grid { grid-template-columns:1fr; } }
-@media (max-width:480px) {
-  .member-search { width:100%; }
-  .member-row { grid-template-columns:auto minmax(0,1fr) auto; gap:7px 9px; }
-  .member-role { grid-column:2; grid-row:2; justify-self:start; }
-  .member-actions { grid-column:3; grid-row:1 / 3; align-self:center; }
+<style scoped lang="scss" src="../shared/pages.scss"></style>
+<style scoped lang="scss">
+@use '../../styles/breakpoints' as bp;
+@use '../../styles/mixins';
+
+.team-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(224px, .38fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.member-head {
+  align-items: center;
+
+  h2 {
+    @include mixins.centered-row(8px);
+  }
+}
+
+.member-count {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--mist-soft);
+  color: var(--mist-muted);
+}
+
+.member-search {
+  width: min(100%, 226px);
+}
+
+.member-list {
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+}
+
+.member-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content auto;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--mist-border);
+  padding: 13px 0;
+
+  &:last-child {
+    padding-bottom: 2px;
+  }
+}
+
+.member-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  --avatar: #8995b7;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--avatar) 34%, transparent), color-mix(in srgb, var(--avatar) 10%, transparent));
+  color: var(--mist-text);
+
+  &[data-tone="green"] {
+    --avatar: #36b99c;
+  }
+
+  &[data-tone="blue"] {
+    --avatar: var(--mist-accent);
+  }
+}
+
+.identity {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+
+  strong {
+    font-size: 14px;
+  }
+
+  span {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: var(--mist-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+.member-actions {
+  display: flex;
+
+  :deep(button) {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+.roles .panel-header {
+  margin-top: 12px;
+}
+
+.role-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mist-accent) 14%, transparent);
+  color: var(--mist-accent);
+}
+
+.role-list {
+  margin: 12px 0 0;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+    border-top: 1px solid var(--mist-border);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  dt {
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  small {
+    display: block;
+    color: var(--mist-muted);
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--mist-muted);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+.feedback {
+  font-size: 12px;
+  color: var(--mist-muted);
+  margin: 8px 0 0;
+
+  &:empty {
+    margin: 0;
+  }
+}
+
+.member-form {
+  padding-top: 13px;
+}
+
+.team-empty {
+  margin: 30px 0;
+}
+
+@media (max-width: bp.$team-stack-max) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: bp.$team-member-max) {
+  .member-search {
+    width: 100%;
+  }
+
+  .member-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px 9px;
+  }
+
+  .member-role {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .member-actions {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
 }
 </style>

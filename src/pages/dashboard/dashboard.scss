@@ -1,0 +1,105 @@
+@use './overview';
+@use './metrics';
+@use './charts';
+@use './channels';
+@use './orders';
+@use '../../styles/breakpoints' as bp;
+@use '../../styles/mixins';
+
+.dashboard-sr-only {
+  @include mixins.visually-hidden;
+}
+
+.dashboard-toast {
+  position: fixed;
+  z-index: 9;
+  inset: auto 22px 22px auto;
+  border: 1px solid var(--ms-rim);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--ms-ink);
+  background: var(--ms-popup);
+  box-shadow: var(--ms-shadow);
+  font-size: 12px;
+}
+
+@media (min-width: bp.$dashboard-wide-min) {
+  .dashboard-heading {
+    padding-block: 4px 8px;
+  }
+
+  .dashboard-kpi {
+    min-height: 132px;
+    padding: 14px 17px;
+  }
+
+  .dashboard-chart-card {
+    min-height: 292px;
+    padding: 18px 18px 16px;
+  }
+
+  .dashboard-plot {
+    grid-template-rows: 168px 22px;
+  }
+
+  .dashboard-trend {
+    margin-top: 22px;
+  }
+
+  .dashboard-channels .dashboard-channel-content {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: bp.$dashboard-charts-max) {
+  .dashboard-charts {
+    grid-template-columns: minmax(0, 1.5fr) minmax(248px, 1fr);
+  }
+}
+
+@media (max-width: bp.$dashboard-stack-max) {
+  .dashboard-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-kpis {
+    gap: 9px;
+  }
+
+  .dashboard-kpi {
+    min-height: 112px;
+    padding: 10px 12px;
+  }
+
+  .dashboard-kpi-value {
+    font-size: min(clamp(20px, 4.4vw, 27px), 12cqi);
+  }
+
+  .dashboard-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-chart-card {
+    min-height: 251px;
+  }
+
+  .dashboard-channels {
+    min-height: 238px;
+  }
+
+  .dashboard-channel-content {
+    padding-block: 8px;
+  }
+
+  .dashboard-toast {
+    inset: auto 14px 14px auto;
+  }
+}
+
+@media (max-width: bp.$dashboard-tight-max) {
+  .dashboard-actions .dashboard-action {
+    padding-inline: 7px;
+  }
+}

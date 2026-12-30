@@ -1,0 +1,225 @@
+@use '../../styles/mixins';
+
+.dashboard {
+  --dash-plate: var(--mist-surface, #f5f8ffac);
+  --dash-highlight: #ffffff96;
+  --dash-chart-blue: #5273ed;
+  --dash-chart-violet: #9c80ec;
+  container: dashboard / inline-size;
+  display: grid;
+  gap: 17px;
+  font-family: var(--ms-ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.mist-root[data-theme="dark"] .dashboard {
+  --dash-highlight: #b2c9ff1c;
+  --dash-chart-blue: #7896ff;
+  --dash-chart-violet: #af97ff;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  padding: 2px 0 4px;
+}
+
+.dashboard-heading-text {
+  min-width: 0;
+}
+
+.dashboard :is(.dashboard-heading, .dashboard-kpis, .dashboard-charts, .dashboard-orders) {
+  animation: dashboard-rise .43s cubic-bezier(.2, .65, .25, 1) backwards;
+}
+
+.dashboard .dashboard-kpis {
+  animation-delay: .045s;
+}
+
+.dashboard .dashboard-charts {
+  animation-delay: .085s;
+}
+
+.dashboard .dashboard-orders {
+  animation-delay: .125s;
+}
+
+@keyframes dashboard-rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-eyebrow {
+  @include mixins.centered-row(7px);
+  color: var(--ms-muted);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.dashboard-live-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #409a80;
+  box-shadow: 0 0 0 3px #409a8021;
+  margin: 0 2px 0 3px;
+}
+
+.dashboard-eyebrow-separator {
+  width: 1px;
+  height: 10px;
+  background: var(--ms-line);
+  margin-inline: 2px;
+}
+
+.dashboard h1 {
+  margin: 8px 0 7px;
+  color: var(--ms-ink);
+  font: 650 clamp(28px, 2.8vw, 37px)/1.16 var(--ms-ui-font);
+  letter-spacing: -.038em;
+}
+
+.dashboard-heading p {
+  margin: 0;
+  color: var(--ms-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-actions {
+  @include mixins.centered-row(8px);
+  margin-bottom: 1px;
+}
+
+.dashboard-range {
+  position: relative;
+}
+
+.dashboard .dashboard-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 37px;
+  padding: 0 10px;
+  border: 1px solid var(--ms-rim);
+  border-radius: 9px;
+  background: var(--ms-control);
+  color: var(--ms-ink);
+  box-shadow: 0 3px 9px #2744790d;
+  white-space: nowrap;
+  font: 600 12px/1 var(--ms-ui-font);
+  cursor: pointer;
+  transition: background .18s, border .18s, box-shadow .18s;
+}
+
+.dashboard-action:hover {
+  background: var(--ms-popup);
+  border-color: var(--ms-rim);
+  box-shadow: 0 4px 12px #27447919;
+}
+
+.dashboard-action svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.8;
+}
+
+.dashboard-action .dashboard-chevron {
+  width: 12px;
+  height: 12px;
+  margin-left: 1px;
+  color: var(--ms-muted);
+}
+
+.dashboard-action-date {
+  color: var(--ms-muted);
+  font-weight: 500;
+  padding-left: 7px;
+  border-left: 1px solid var(--ms-line);
+}
+
+.dashboard .dashboard-action.is-primary {
+  border-color: #5b78e134;
+  color: #fff;
+  padding-inline: 12px;
+  background: linear-gradient(168deg, color-mix(in srgb, var(--ms-accent) 83%, #5864cd), color-mix(in srgb, var(--ms-accent) 71%, #273e9f));
+  box-shadow: inset 0 1px 0 #ffffff30, 0 4px 11px #3558b82e;
+
+  &:hover {
+    box-shadow: inset 0 1px 0 #ffffff32, 0 7px 14px #3558b54d;
+    filter: brightness(1.065);
+  }
+}
+
+.dashboard-ranges {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 7px) 0 auto auto;
+  min-width: 144px;
+  padding: 6px;
+  border: 1px solid var(--ms-rim);
+  border-radius: 11px;
+  box-shadow: var(--ms-shadow);
+  background: var(--ms-popup);
+  backdrop-filter: blur(16px);
+
+  > span {
+    display: block;
+    color: var(--ms-muted);
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+}
+
+.dashboard .dashboard-ranges button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ms-ink);
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dashboard-ranges button:hover {
+  background: var(--ms-hover);
+}
+
+.dashboard .dashboard-ranges button[aria-pressed="true"] {
+  background: var(--ms-active);
+  color: var(--ms-action);
+}
+
+.dashboard-ranges button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.dashboard .dashboard-card {
+  min-width: 0;
+  border: 1px solid var(--dash-highlight);
+  border-radius: 16px;
+  background: var(--dash-plate);
+  box-shadow: var(--ms-shadow);
+  overflow: visible;
+}

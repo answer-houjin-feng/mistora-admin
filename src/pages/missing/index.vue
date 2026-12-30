@@ -13,8 +13,14 @@ import PageHeading from '../shared/PageHeading.vue'
   </section>
 </template>
 
-<style scoped src="../shared/pages.css"></style>
-<style scoped>
-.missing-card { margin-top: 8px; }
-.missing-link { color: var(--ms-action); font-weight: 650; }
+<style scoped lang="scss" src="../shared/pages.scss"></style>
+<style scoped lang="scss">
+.missing-card {
+  margin-top: 8px;
+}
+
+.missing-link {
+  color: var(--ms-action);
+  font-weight: 650;
+}
 </style>

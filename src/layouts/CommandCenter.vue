@@ -67,9 +67,28 @@ function choose(command: SpotlightCommand) {
   </Spotlight>
 </template>
 
-<style scoped>
-.command-copy { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.command-copy span { min-width: 0; }
-.command-copy small { margin-inline-start: auto; color: var(--mist-muted, #536283); font-size: 12px; }
-.command-copy svg { width: 15px; height: 15px; flex: none; align-self: center; }
+<style scoped lang="scss">
+.command-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+
+  span {
+    min-width: 0;
+  }
+
+  small {
+    margin-inline-start: auto;
+    color: var(--mist-muted, #536283);
+    font-size: 12px;
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    align-self: center;
+  }
+}
 </style>

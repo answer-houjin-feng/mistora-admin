@@ -9,7 +9,7 @@ import { useSessionStore } from '@/stores/session'
 import { exportOrders } from '@/utils/export'
 import { integer, linePath, makeReport, money, ranges, shortDate, type ReportRange } from './metrics'
 import TrendChart from './TrendChart.vue'
-import './dashboard.css'
+import './dashboard.scss'
 
 const orders = useOrdersStore()
 const notices = useNoticeStore()

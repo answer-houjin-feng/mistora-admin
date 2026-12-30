@@ -1,0 +1,177 @@
+@use '../../styles/mixins';
+
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.dashboard-kpi {
+  --kpi-color: #5273ed;
+  container: dashboard-kpi / inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24px, 24%);
+  align-content: start;
+  column-gap: 6px;
+  min-height: 126px;
+  padding: 13px 14px;
+
+  &.is-purple {
+    --kpi-color: #8b67da;
+  }
+
+  &.is-cyan {
+    --kpi-color: #308dac;
+  }
+
+  &.is-pink {
+    --kpi-color: #cc6897;
+  }
+}
+
+.mist-root[data-theme="dark"] .dashboard-kpi {
+  --kpi-color: #8ba2ff;
+}
+
+.mist-root[data-theme="dark"] .dashboard-kpi.is-purple {
+  --kpi-color: #b69af9;
+}
+
+.mist-root[data-theme="dark"] .dashboard-kpi.is-cyan {
+  --kpi-color: #6cc7e4;
+}
+
+.mist-root[data-theme="dark"] .dashboard-kpi.is-pink {
+  --kpi-color: #f5a1cd;
+}
+
+.dashboard-kpi-heading {
+  grid-column: 1 / -1;
+  @include mixins.centered-row(8px);
+  position: relative;
+  z-index: 1;
+
+  h2 {
+    margin: 0;
+    color: var(--ms-muted);
+    font-size: 13px;
+    font-weight: 580;
+  }
+}
+
+.dashboard-kpi-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  color: var(--kpi-color);
+  background: color-mix(in srgb, var(--kpi-color) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--kpi-color) 8%, transparent);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.85;
+  }
+}
+
+.dashboard-kpi-value {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
+  margin-top: 9px;
+  color: var(--ms-ink);
+  font: 640 min(clamp(20px, 2.02vw, 29px), 12cqi)/1.08 var(--ms-ui-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.039em;
+  white-space: nowrap;
+}
+
+.dashboard-kpi-foot {
+  grid-area: 3 / 1 / 4 / -1;
+  @include mixins.centered-row(7px);
+  margin-top: 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-delta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  min-height: 19px;
+  border-radius: 5px;
+  color: #22664f;
+  background: #50aa8423;
+  font: 620 11px/1 var(--ms-ui-font);
+
+  &.is-negative {
+    color: #a13e60;
+    background: #d66c8c20;
+  }
+}
+
+.mist-root[data-theme="dark"] .dashboard-delta {
+  color: #93ddba;
+}
+
+.mist-root[data-theme="dark"] .dashboard-delta.is-negative {
+  color: #ffacc7;
+}
+
+.dashboard-delta svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.1;
+}
+
+.dashboard-kpi-compare {
+  color: var(--ms-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dashboard-spark {
+  position: absolute;
+  inset: auto 14px 14px auto;
+  width: 29%;
+  max-width: 84px;
+  height: 29px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+// 给含币种、千分位与小数的金额保留足够的空间，兼容不同平台的数字字宽。
+@container dashboard (width < 740px) {
+  .dashboard-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dashboard (width < 340px) {
+  .dashboard-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container dashboard-kpi (width < 215px) {
+  .dashboard-kpi-foot {
+    grid-column: 1;
+    flex-wrap: wrap;
+    gap: 3px 6px;
+  }
+
+  .dashboard-spark {
+    position: static;
+    grid-area: 3 / 2;
+    align-self: center;
+    width: 100%;
+    height: 26px;
+    margin-top: 7px;
+  }
+}

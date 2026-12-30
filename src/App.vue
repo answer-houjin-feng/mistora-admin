@@ -5,7 +5,7 @@ import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import { RouterView } from 'vue-router'
 import AppShell from '@/layouts/AppShell.vue'
 import { useThemeStore } from '@/stores/theme'
-import '@/styles/shell.css'
+import '@/styles/shell.scss'
 
 const theme = useThemeStore()
 </script>

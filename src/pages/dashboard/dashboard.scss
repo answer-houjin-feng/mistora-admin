@@ -23,74 +23,49 @@
   font-size: 12px;
 }
 
-@media (min-width: bp.$dashboard-wide-min) {
+@container dashboard (width < 680px) {
   .dashboard-heading {
-    padding-block: 4px 8px;
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .dashboard-kpi {
-    min-height: 132px;
-    padding: 14px 17px;
+  .dashboard-actions {
+    flex-wrap: wrap;
   }
 
-  .dashboard-chart-card {
-    min-height: 292px;
-    padding: 18px 18px 16px;
-  }
-
-  .dashboard-plot {
-    grid-template-rows: 168px 22px;
-  }
-
-  .dashboard-trend {
-    margin-top: 22px;
-  }
-
-  .dashboard-channels .dashboard-channel-content {
-    padding-inline: 5px;
+  .dashboard-ranges {
+    inset: calc(100% + 7px) auto auto 0;
   }
 }
 
-@media (max-width: bp.$dashboard-charts-max) {
-  .dashboard-charts {
-    grid-template-columns: minmax(0, 1.5fr) minmax(248px, 1fr);
+@container dashboard (width < 560px) {
+  .dashboard h1 {
+    margin-bottom: 4px;
+    font-size: 26px;
+  }
+
+  .dashboard-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .dashboard-chart-card {
+    padding: 14px 14px 12px;
+  }
+
+  .dashboard-orders-heading {
+    padding: 14px 14px 10px;
+  }
+
+  .dashboard-filter {
+    margin-inline: 14px;
   }
 }
 
 @media (max-width: bp.$dashboard-stack-max) {
-  .dashboard-heading {
-    align-items: start;
-    flex-direction: column;
+  .dashboard {
     gap: 12px;
-  }
-
-  .dashboard-kpis {
-    gap: 9px;
-  }
-
-  .dashboard-kpi {
-    min-height: 112px;
-    padding: 10px 12px;
-  }
-
-  .dashboard-kpi-value {
-    font-size: min(clamp(20px, 4.4vw, 27px), 12cqi);
-  }
-
-  .dashboard-charts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dashboard-chart-card {
-    min-height: 251px;
-  }
-
-  .dashboard-channels {
-    min-height: 238px;
-  }
-
-  .dashboard-channel-content {
-    padding-block: 8px;
   }
 
   .dashboard-toast {
@@ -99,7 +74,18 @@
 }
 
 @media (max-width: bp.$dashboard-tight-max) {
-  .dashboard-actions .dashboard-action {
-    padding-inline: 7px;
+  .dashboard .dashboard-actions .dashboard-action {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard,
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

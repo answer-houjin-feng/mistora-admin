@@ -10,11 +10,12 @@
   align-items: center;
   justify-content: center;
   gap: clamp(8px, 1.15vw, 17px);
+  padding-block: 12px;
 }
 
 .dashboard-donut {
   position: relative;
-  width: min(46%, 166px);
+  width: min(46%, 156px);
   flex: none;
   aspect-ratio: 1;
 
@@ -44,9 +45,9 @@
   gap: 4px;
 
   strong {
-    font: 640 clamp(21px, 2.15vw, 30px)/1 var(--ms-ui-font);
+    font: 660 clamp(20px, 8cqi, 26px)/1 var(--ms-ui-font);
     color: var(--ms-ink);
-    letter-spacing: -.044em;
+    letter-spacing: -.03em;
   }
 
   span {
@@ -57,7 +58,7 @@
 
 .dashboard-channel-legend {
   flex: 1;
-  max-width: 157px;
+  max-width: 170px;
   min-width: 0;
   display: grid;
   gap: 4px;
@@ -68,8 +69,8 @@
   grid-template-columns: 7px minmax(max-content, 1fr) auto;
   align-items: center;
   gap: 6px;
-  min-height: 30px;
-  padding: 3px 4px;
+  min-height: 32px;
+  padding: 3px 6px;
   border: 1px solid transparent;
   width: 100%;
   border-radius: 7px;
@@ -81,13 +82,24 @@
   cursor: pointer;
 }
 
-.dashboard-channel-legend button:hover {
+.dashboard .dashboard-channel-legend button:hover {
   background: var(--ms-hover);
 }
 
-.dashboard-channel-legend button[aria-pressed="true"] {
+.dashboard .dashboard-channel-legend button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--ms-action) 55%, transparent);
   background: var(--ms-active);
   color: var(--ms-ink);
+  font-weight: 600;
+}
+
+.dashboard-channel-foot {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ms-line);
+  color: var(--ms-muted);
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .dashboard-channel-legend i {

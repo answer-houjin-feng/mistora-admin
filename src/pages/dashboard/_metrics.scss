@@ -1,101 +1,154 @@
 @use '../../styles/mixins';
 
+.dashboard {
+  --dash-thin: rgb(var(--mist-surface-rgb, 250 252 255) / calc(var(--mist-opacity, .68) * .72));
+  --dash-thin-shadow: inset 0 1px 0 var(--dash-sheen), 0 0 0 .5px #4a62a82e, 0 4px 14px #293d740a;
+}
+
+.mist-root[data-theme="dark"] .dashboard {
+  --dash-thin: rgb(var(--mist-surface-rgb, 25 35 66) / max(var(--mist-opacity, .68), .6));
+  --dash-thin-shadow: inset 0 1px 0 var(--dash-sheen), 0 4px 14px #00000026;
+}
+
+.mist-root[data-glass="false"] .dashboard {
+  --dash-thin: var(--dash-plate);
+  --dash-thin-shadow: var(--dash-card-shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mist-root .dashboard {
+    --dash-thin: var(--mist-solid, var(--dash-plate));
+  }
+}
+
 .dashboard-kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.dashboard-kpi {
-  --kpi-color: #5273ed;
+.dashboard .dashboard-kpi {
+  --kpi-color: var(--tone);
+  --kpi-max: 26px;
+  --card-bg: var(--dash-thin);
+  --card-shadow: var(--dash-thin-shadow);
   container: dashboard-kpi / inline-size;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(24px, 24%);
-  align-content: start;
-  column-gap: 6px;
-  min-height: 126px;
-  padding: 13px 14px;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .18s ease, box-shadow .18s ease;
 
-  &.is-purple {
-    --kpi-color: #8b67da;
+  @media (hover: hover) {
+    &:where(:not(.is-lead)):hover {
+      --card-border: color-mix(in srgb, var(--kpi-color) 50%, transparent);
+    }
   }
 
-  &.is-cyan {
-    --kpi-color: #308dac;
+  &:where(:not(.is-lead)).is-selected {
+    --card-border: var(--kpi-color);
+    --kpi-tint: color-mix(in srgb, var(--kpi-color) 10%, transparent);
+    --card-bg: linear-gradient(var(--kpi-tint), var(--kpi-tint)), var(--dash-plate);
+    --card-shadow: inset 0 0 0 1px var(--kpi-color), 0 6px 18px color-mix(in srgb, var(--kpi-color) 16%, transparent);
   }
 
-  &.is-pink {
-    --kpi-color: #cc6897;
+  &:focus-visible {
+    outline: 2px solid var(--ms-action);
+    outline-offset: 3px;
   }
-}
-
-.mist-root[data-theme="dark"] .dashboard-kpi {
-  --kpi-color: #8ba2ff;
-}
-
-.mist-root[data-theme="dark"] .dashboard-kpi.is-purple {
-  --kpi-color: #b69af9;
-}
-
-.mist-root[data-theme="dark"] .dashboard-kpi.is-cyan {
-  --kpi-color: #6cc7e4;
-}
-
-.mist-root[data-theme="dark"] .dashboard-kpi.is-pink {
-  --kpi-color: #f5a1cd;
 }
 
 .dashboard-kpi-heading {
-  grid-column: 1 / -1;
   @include mixins.centered-row(8px);
-  position: relative;
-  z-index: 1;
+  min-height: 24px;
 
   h2 {
     margin: 0;
+    min-width: 0;
     color: var(--ms-muted);
     font-size: 13px;
-    font-weight: 580;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
   }
+}
+
+.dashboard-kpi.is-selected .dashboard-kpi-heading h2 {
+  color: var(--ms-ink);
 }
 
 .dashboard-kpi-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 31px;
-  height: 31px;
-  border-radius: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   color: var(--kpi-color);
   background: color-mix(in srgb, var(--kpi-color) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--kpi-color) 8%, transparent);
 
   svg {
-    width: 16px;
-    height: 16px;
-    stroke-width: 1.85;
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
   }
 }
 
+.dashboard-kpi-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border: 1.5px solid color-mix(in srgb, var(--ms-subtle) 60%, transparent);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color .18s ease, border-color .18s ease;
+
+  svg {
+    width: 11px;
+    height: 11px;
+    stroke-width: 3;
+  }
+}
+
+.dashboard-kpi.is-selected .dashboard-kpi-check {
+  border-color: var(--kpi-color);
+  background: var(--kpi-color);
+  color: var(--dash-on-tone);
+}
+
+// --kpi-fit 按字符数估算，保证数值始终落在卡片内容宽度内。
 .dashboard-kpi-value {
-  grid-column: 1 / -1;
-  position: relative;
-  z-index: 1;
-  margin-top: 9px;
+  flex: none;
+  min-width: 0;
+  margin-top: 10px;
   color: var(--ms-ink);
-  font: 640 min(clamp(20px, 2.02vw, 29px), 12cqi)/1.08 var(--ms-ui-font);
+  font: 660 min(var(--kpi-max), calc(var(--kpi-fit, 11) * 1cqi))/1.15 var(--ms-ui-font);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.039em;
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 
+.dashboard-kpi-body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+
 .dashboard-kpi-foot {
-  grid-area: 3 / 1 / 4 / -1;
-  @include mixins.centered-row(7px);
-  margin-top: 7px;
-  position: relative;
-  z-index: 1;
+  @include mixins.centered-row(6px);
+  flex-wrap: wrap;
+  row-gap: 4px;
 }
 
 .dashboard-delta {
@@ -103,75 +156,335 @@
   flex: none;
   align-items: center;
   gap: 3px;
-  padding: 3px 5px;
-  min-height: 19px;
-  border-radius: 5px;
-  color: #22664f;
-  background: #50aa8423;
-  font: 620 11px/1 var(--ms-ui-font);
+  padding: 3px 6px;
+  min-height: 20px;
+  border-radius: 6px;
+  color: var(--dash-up);
+  background: #50aa8426;
+  font: 640 11.5px/1 var(--ms-ui-font);
+  white-space: nowrap;
 
   &.is-negative {
-    color: #a13e60;
-    background: #d66c8c20;
+    color: var(--dash-down);
+    background: #d66c8c24;
   }
-}
 
-.mist-root[data-theme="dark"] .dashboard-delta {
-  color: #93ddba;
-}
+  &.is-flat {
+    color: var(--ms-muted);
+    background: color-mix(in srgb, var(--ms-subtle) 14%, transparent);
+  }
 
-.mist-root[data-theme="dark"] .dashboard-delta.is-negative {
-  color: #ffacc7;
-}
-
-.dashboard-delta svg {
-  width: 11px;
-  height: 11px;
-  stroke-width: 2.1;
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.2;
+  }
 }
 
 .dashboard-kpi-compare {
   color: var(--ms-muted);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .dashboard-spark {
-  position: absolute;
-  inset: auto 14px 14px auto;
-  width: 29%;
-  max-width: 84px;
-  height: 29px;
+  flex: 1 1 56px;
+  min-width: 56px;
+  max-width: 112px;
+  height: 30px;
+  margin-left: auto;
   overflow: visible;
   pointer-events: none;
-}
 
-// 给含币种、千分位与小数的金额保留足够的空间，兼容不同平台的数字字宽。
-@container dashboard (width < 740px) {
-  .dashboard-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
-@container dashboard (width < 340px) {
-  .dashboard-kpis {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.dashboard-spark-stop {
+  stop-color: var(--kpi-color);
 }
 
-@container dashboard-kpi (width < 215px) {
-  .dashboard-kpi-foot {
-    grid-column: 1;
-    flex-wrap: wrap;
-    gap: 3px 6px;
+.dashboard-spark-line,
+.dashboard-spark-end,
+.dashboard-spark-halo {
+  fill: none;
+  stroke: var(--kpi-color);
+  stroke-width: 1.75;
+}
+
+.dashboard-spark-end {
+  stroke-width: 5;
+}
+
+.dashboard-spark-halo {
+  stroke: #14257a;
+  stroke-opacity: .55;
+  stroke-width: 5;
+}
+
+/* 成交金额主卡：清晨雾山。选中态只靠勾选标记和一道细边，不叠加描边。 */
+.dashboard .dashboard-kpi.is-lead {
+  --kpi-color: #fff;
+  --dash-on-tone: #2a45c4;
+  --kpi-max: 34px;
+  --lead-a: #1f3fb8;
+  --lead-b: #3346c4;
+  --lead-c: #5a52cf;
+  --lead-alpha: 94%;
+  --lead-sheen: #ffffff1a;
+  --lead-edge: #c9d6ff4d;
+  --lead-edge-on: #e4eaffb3;
+  --lead-shadow: inset 0 1px 0 #ffffff40, 0 10px 24px #2a3fb83d;
+  --card-border: var(--lead-edge);
+  --card-bg:
+    radial-gradient(120% 90% at 0% 0%, var(--lead-sheen), transparent 55%),
+    linear-gradient(118deg,
+      color-mix(in srgb, var(--lead-a) var(--lead-alpha), transparent) 0%,
+      color-mix(in srgb, var(--lead-b) var(--lead-alpha), transparent) 52%,
+      color-mix(in srgb, var(--lead-c) var(--lead-alpha), transparent) 100%);
+  --card-shadow: var(--lead-shadow);
+  padding: 14px 18px 12px;
+  border-radius: 16px;
+  color: #fff;
+
+  &.is-selected {
+    --card-border: var(--lead-edge-on);
+  }
+
+  .dashboard-kpi-heading h2,
+  .dashboard-kpi-value {
+    color: #fff;
+  }
+
+  .dashboard-kpi-icon {
+    background: #ffffff24;
+  }
+
+  &:not(.is-selected) .dashboard-kpi-check {
+    border-color: #ffffffb3;
+    background: #1c2f9a59;
+  }
+
+  .dashboard-kpi-value {
+    font-weight: 700;
+    text-shadow: 0 1px 2px #14257a59, 0 2px 14px #14257a80;
+  }
+
+  .dashboard-delta {
+    color: #c4f7df;
+    background: #0f1f6b8c;
+
+    &.is-negative { color: #ffd0de; }
+    &.is-flat { color: #fff; }
+  }
+
+  .dashboard-kpi-compare {
+    color: #eef2ff;
+    text-shadow: 0 1px 6px #14257a;
   }
 
   .dashboard-spark {
-    position: static;
-    grid-area: 3 / 2;
-    align-self: center;
+    max-width: min(46%, 200px);
+    height: 34px;
+  }
+
+  .dashboard-spark-line { stroke-width: 2; }
+  .dashboard-spark-end { stroke-width: 6; }
+}
+
+.dashboard-ridge {
+  --ridge-glow: #ffd9e6;
+  --ridge-far: #a9b4ff;
+  --ridge-main: #8fa6ff;
+  --ridge-main-low: #4a5fd8;
+  --ridge-mid: #3a4fcb;
+  --ridge-near: #1d2f9c;
+  --ridge-rim: #f3f0ff;
+  --ridge-mist: #d9dcff;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ridge-near) 70%, transparent), transparent 38%);
+
+  // 左侧压暗，保证数字对比度。
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--lead-a) 78%, transparent) 0%, color-mix(in srgb, var(--lead-a) 40%, transparent) 42%, transparent 72%);
+  }
+
+  svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
     width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.ridge-glow-a { stop-color: var(--ridge-glow); stop-opacity: .55; }
+.ridge-glow-b { stop-color: var(--ridge-glow); stop-opacity: .24; }
+.ridge-glow-c { stop-color: var(--ridge-glow); stop-opacity: 0; }
+.ridge-sun { fill: #fff1f4; fill-opacity: .55; }
+.ridge-night { display: none; fill: #e6ecff; }
+.ridge-far-a { stop-color: var(--ridge-far); stop-opacity: .5; }
+.ridge-far-b { stop-color: var(--ridge-far); stop-opacity: .08; }
+.ridge-main-a { stop-color: var(--ridge-main); stop-opacity: .66; }
+.ridge-main-b { stop-color: var(--ridge-main-low); stop-opacity: .72; }
+.ridge-main-c { stop-color: var(--ridge-main-low); stop-opacity: .5; }
+.ridge-shade { fill: #1c2a8f; fill-opacity: .26; }
+.ridge-rim-a { stop-color: var(--ridge-rim); stop-opacity: 0; }
+.ridge-rim-b { stop-color: var(--ridge-rim); stop-opacity: .9; }
+.ridge-rim-soft { stroke: var(--ridge-rim); stroke-opacity: .3; }
+.ridge-mist-a { stop-color: var(--ridge-mist); stop-opacity: .34; }
+.ridge-mist-b { stop-color: var(--ridge-mist); stop-opacity: 0; }
+.ridge-mid-a { stop-color: var(--ridge-mid); stop-opacity: .92; }
+.ridge-mid-b { stop-color: var(--ridge-near); stop-opacity: .95; }
+.ridge-near { fill: var(--ridge-near); }
+
+/* 深色模式：夜景 */
+.mist-root[data-theme="dark"] .dashboard .dashboard-kpi.is-lead {
+  --lead-a: #101a45;
+  --lead-b: #1a2463;
+  --lead-c: #2c2a72;
+  --lead-edge: #a9bcff38;
+  --lead-edge-on: #b9c8ff99;
+  --lead-shadow: inset 0 1px 0 #c9d6ff33, 0 10px 26px #00000059;
+
+  .dashboard-delta {
+    background: #070c2a99;
+  }
+
+  .dashboard-spark-halo {
+    stroke: #070c2a;
+  }
+
+  .dashboard-ridge {
+    --ridge-glow: #8d9cff;
+    --ridge-far: #5563b8;
+    --ridge-main: #4656b0;
+    --ridge-main-low: #252f78;
+    --ridge-mid: #1a2360;
+    --ridge-near: #0c1236;
+    --ridge-rim: #c7d4ff;
+    --ridge-mist: #8e9be0;
+  }
+
+  .ridge-sun { display: none; }
+  .ridge-night { display: inline; }
+  .ridge-night circle { fill-opacity: .7; }
+  .ridge-moon { fill: #f4f1dc; }
+  .ridge-glow-a { stop-opacity: .36; }
+  .ridge-glow-b { stop-opacity: .14; }
+  .ridge-shade { fill: #070c2a; fill-opacity: .4; }
+  .ridge-rim-b { stop-opacity: .7; }
+  .ridge-mist-a { stop-opacity: .2; }
+}
+
+.mist-root[data-glass="false"] .dashboard .dashboard-kpi.is-lead {
+  --lead-alpha: 100%;
+  --lead-sheen: transparent;
+}
+
+@container dashboard (width < 900px) {
+  .dashboard-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .dashboard .dashboard-kpi.is-lead {
+    grid-column: 1 / -1;
+  }
+}
+
+// 窄卡里走势独占一行，避免挤压涨跌幅。
+@container dashboard-kpi (width < 190px) {
+  .dashboard-kpi-body {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .dashboard .dashboard-kpi .dashboard-spark {
+    flex: none;
+    width: 100%;
+    max-width: none;
     height: 26px;
-    margin-top: 7px;
+    margin-left: 0;
+  }
+}
+
+// 小屏：主卡通栏，其余三张并排，只留标题、数值和变化值。
+@container dashboard (width < 560px) {
+  .dashboard-kpis {
+    gap: 8px;
+  }
+
+  .dashboard .dashboard-kpi.is-lead {
+    --kpi-max: 30px;
+    padding: 12px 14px 10px;
+
+    .dashboard-kpi-value,
+    .dashboard-kpi-body {
+      margin-top: 6px;
+    }
+
+    .dashboard-spark {
+      height: 28px;
+    }
+  }
+
+  .dashboard .dashboard-kpi:not(.is-lead) {
+    --kpi-max: 22px;
+    min-height: 84px;
+    padding: 10px clamp(7px, 2.6cqi, 12px) 12px;
+    border-radius: 12px;
+
+    .dashboard-kpi-icon,
+    .dashboard-kpi-check,
+    .dashboard-kpi-compare,
+    .dashboard-spark,
+    .dashboard-delta svg {
+      display: none;
+    }
+
+    .dashboard-kpi-heading {
+      min-height: 0;
+
+      h2 {
+        font-size: 12px;
+        white-space: normal;
+      }
+    }
+
+    .dashboard-kpi-value {
+      margin-top: 5px;
+    }
+
+    .dashboard-kpi-body {
+      margin-top: 6px;
+    }
+
+    .dashboard-delta {
+      padding: 3px 4px;
+      font-size: 11px;
+      letter-spacing: -.01em;
+    }
+
+    &.is-selected {
+      --card-shadow: inset 0 0 0 1px var(--kpi-color), inset 0 -4px 0 var(--kpi-color);
+
+      h2 {
+        font-weight: 700;
+      }
+    }
   }
 }

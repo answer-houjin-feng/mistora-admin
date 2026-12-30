@@ -3,7 +3,68 @@
 }
 
 .dashboard-orders-heading {
-  padding: 15px 16px 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px 12px;
+}
+
+.dashboard-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 18px 12px;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--ms-action) 30%, transparent);
+  border-radius: 10px;
+  background: var(--ms-active);
+  color: var(--ms-ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+
+  i {
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+  }
+}
+
+.dashboard-filter-note {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--ms-muted);
+}
+
+.dashboard .dashboard-filter-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--ms-action) 35%, transparent);
+  border-radius: 7px;
+  background: var(--mist-solid, var(--ms-popup));
+  color: var(--ms-action);
+  font-size: 12px;
+  font-weight: 620;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--ms-action);
+  }
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
 }
 
 .dashboard-view-all {

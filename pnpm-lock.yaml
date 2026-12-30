@@ -5,9 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@mistora/ui@0.2.2':
-    hash: 014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7
-    path: patches/@mistora__ui@0.2.2.patch
   ant-design-vue@4.2.6:
     hash: cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f
     path: patches/ant-design-vue@4.2.6.patch
@@ -20,8 +17,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0(vue@3.5.48(typescript@5.9.3))
       '@mistora/ui':
-        specifier: 0.2.2
-        version: 0.2.2(patch_hash=014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7)(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
+        specifier: 0.2.3
+        version: 0.2.3(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       ant-design-vue:
         specifier: 4.2.6
         version: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))
@@ -277,8 +274,8 @@ packages:
     peerDependencies:
       vue: '>=3.0.1'
 
-  '@mistora/ui@0.2.2':
-    resolution: {integrity: sha512-v5MjxAifc/u39N5sR5FesIHO+tvqxanNtYrlBQHUVGwjejPjSjSi/cX9enNsUIcmVIECKA/9sx8eyEHCGFA0mg==}
+  '@mistora/ui@0.2.3':
+    resolution: {integrity: sha512-H8ts+U43RW0ft1Nl03O01urO8uIAqRhYAE/7IY6R8XO6FV24Bqw85IvfZmObPKm6/zjkMcdpsoWoVio5NqoULg==}
     peerDependencies:
       ant-design-vue: ^4.2.6
       vue: ^3.5.0
@@ -1406,7 +1403,7 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
-  '@mistora/ui@0.2.2(patch_hash=014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7)(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
+  '@mistora/ui@0.2.3(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       '@tanstack/vue-virtual': 3.14.4(vue@3.5.48(typescript@5.9.3))
       ant-design-vue: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))

@@ -53,7 +53,7 @@ export function listOrders(signal: AbortSignal) {
 
 组件库由 npm 安装，版本固定在 `package.json` 和 `pnpm-lock.yaml`。业务页面从 `@mistora/ui` 导入组件，入口加载 `@mistora/ui/style.css`，组件目录使用 `@mistora/ui/catalog`。升级时用 `corepack pnpm add --save-exact @mistora/ui@版本号` 指定已发布版本，然后运行下方检查。
 
-当前 `@mistora/ui@0.2.2` 由 `patches/@mistora__ui@0.2.2.patch` 暂时带入命令中心检索上限、表单浮层等修复。等新版本覆盖这些修复后，再按标准方式移除对应补丁。接入只依赖当前仓库，不需要同时克隆组件库。
+`@mistora/ui@0.2.3` 已包含命令中心检索和表单浮层修复，无需额外的组件库补丁，也无需克隆组件库仓库。请保留 `ant-design-vue@4.2.6` 的无障碍补丁。
 
 ## 验证与部署
 

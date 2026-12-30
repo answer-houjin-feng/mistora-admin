@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  '@mistora/ui@0.2.2':
+    hash: 014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7
+    path: patches/@mistora__ui@0.2.2.patch
   ant-design-vue@4.2.6:
     hash: cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f
     path: patches/ant-design-vue@4.2.6.patch
@@ -18,7 +21,7 @@ importers:
         version: 1.96.0(vue@3.5.48(typescript@5.9.3))
       '@mistora/ui':
         specifier: 0.2.2
-        version: 0.2.2(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
+        version: 0.2.2(patch_hash=014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7)(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       ant-design-vue:
         specifier: 4.2.6
         version: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))
@@ -1403,7 +1406,7 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
-  '@mistora/ui@0.2.2(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
+  '@mistora/ui@0.2.2(patch_hash=014d6ed785aad74747ee2e6d68965b3102b2814512e96fb182f9530137bb70a7)(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       '@tanstack/vue-virtual': 3.14.4(vue@3.5.48(typescript@5.9.3))
       ant-design-vue: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))

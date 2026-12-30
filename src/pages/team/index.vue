@@ -2,10 +2,9 @@
 import { computed, reactive, ref } from 'vue'
 import { Mail, Pencil, Plus, Search, Trash2, Users } from '@lucide/vue'
 import {
-  Button as AButton, Empty as AEmpty, Form as AForm, FormItem as AFormItem,
-  Input as AInput, Modal as AModal, Select as ASelect,
+  Button as AButton, Empty as AEmpty, Form as AForm, FormItem as AFormItem, Input as AInput,
 } from 'ant-design-vue'
-import { GlassCard } from '@mistora/ui'
+import { GlassCard, Modal, Select } from '@mistora/ui'
 import { memberRoles, useTeamStore, type Member, type MemberRole } from '@/stores/team'
 import PageHeading from '../shared/PageHeading.vue'
 import StatusBadge from '../shared/StatusBadge.vue'
@@ -16,6 +15,7 @@ const editorOpen = ref(false)
 const editingId = ref<number>()
 const memberToRemove = ref<Member>()
 const feedback = ref('')
+const saveError = ref('')
 const draft = reactive<Omit<Member, 'id'>>({ name: '', email: '', role: '访客' })
 const errors = reactive({ name: '', email: '' })
 const visibleMembers = computed(() => {
@@ -32,6 +32,7 @@ function openEditor(member?: Member) {
   editingId.value = member?.id
   Object.assign(draft, { name: member?.name ?? '', email: member?.email ?? '', role: member?.role ?? '访客' })
   Object.assign(errors, { name: '', email: '' })
+  saveError.value = ''
   editorOpen.value = true
 }
 
@@ -44,9 +45,15 @@ function saveMember() {
     : team.members.some(member => member.id !== editingId.value && member.email.toLowerCase() === email.toLowerCase())
       ? '该邮箱已在成员名单中。' : ''
   if (errors.name || errors.email) return
-  team.save({ id: editingId.value, name, email, role: draft.role })
-  feedback.value = editingId.value === undefined ? `已添加成员 ${name}` : `已更新成员 ${name}`
-  editorOpen.value = false
+  saveError.value = ''
+  try {
+    team.save({ id: editingId.value, name, email, role: draft.role })
+    feedback.value = editingId.value === undefined ? `已添加成员 ${name}` : `已更新成员 ${name}`
+    editorOpen.value = false
+  } catch (error) {
+    saveError.value = error instanceof Error ? error.message : '未能保存成员，请重试。'
+    feedback.value = saveError.value
+  }
 }
 
 function removeMember() {
@@ -111,7 +118,7 @@ const roleTone = (role: MemberRole) => role === '管理员' ? 'blue' : 'neutral'
       </GlassCard>
     </div>
 
-    <a-modal v-model:open="editorOpen" :title="editingId === undefined ? '添加成员' : '编辑成员'" :footer="null" :width="440">
+    <Modal v-model:open="editorOpen" :title="editingId === undefined ? '添加成员' : '编辑成员'" :footer="null" :width="440" get-container=".mist-root">
       <a-form class="member-form" :model="draft" layout="vertical" novalidate @finish="saveMember">
         <a-form-item label="姓名" html-for="member-name" :help="errors.name" :validate-status="errors.name ? 'error' : undefined" required>
           <a-input id="member-name" v-model:value="draft.name" placeholder="例如：沈知遥" :maxlength="24" autocomplete="name" />
@@ -120,17 +127,18 @@ const roleTone = (role: MemberRole) => role === '管理员' ? 'blue' : 'neutral'
           <a-input id="member-email" v-model:value="draft.email" type="email" placeholder="name@example.com" :maxlength="120" autocomplete="email" />
         </a-form-item>
         <a-form-item label="角色" html-for="member-role" required>
-          <a-select id="member-role" v-model:value="draft.role" :options="memberRoles.map(role => ({ value: role.value, label: role.label }))" />
+          <Select id="member-role" v-model:value="draft.role" :options="memberRoles.map(role => ({ value: role.value, label: role.label }))" />
         </a-form-item>
+        <p v-if="saveError" class="feedback" role="alert">{{ saveError }}</p>
         <div class="drawer-foot">
           <a-button @click="editorOpen = false">取消</a-button>
           <a-button type="primary" html-type="submit">保存成员</a-button>
         </div>
       </a-form>
-    </a-modal>
-    <a-modal :open="Boolean(memberToRemove)" title="移除成员" ok-text="移除" cancel-text="取消" :ok-button-props="{ danger: true }" @ok="removeMember" @cancel="memberToRemove = undefined">
+    </Modal>
+    <Modal :open="Boolean(memberToRemove)" title="移除成员" ok-text="移除" cancel-text="取消" :ok-button-props="{ danger: true }" get-container=".mist-root" @ok="removeMember" @cancel="memberToRemove = undefined">
       <p>确定从名单移除「{{ memberToRemove?.name }}」？之后仍可重新添加该成员。</p>
-    </a-modal>
+    </Modal>
   </section>
 </template>
 

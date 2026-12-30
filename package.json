@@ -13,7 +13,8 @@
     "preview": "vite preview --port 4173",
     "wasm:build": "wat2wasm src/compute/sum.wat -o src/compute/sum.wasm",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:ci": "playwright test",
     "lint": "oxlint"
   },
   "dependencies": {
@@ -39,6 +40,7 @@
   },
   "pnpm": {
     "patchedDependencies": {
+      "@mistora/ui@0.2.2": "patches/@mistora__ui@0.2.2.patch",
       "ant-design-vue@4.2.6": "patches/ant-design-vue@4.2.6.patch"
     },
     "onlyBuiltDependencies": [

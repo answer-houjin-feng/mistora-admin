@@ -1,9 +1,35 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
+test('订单筛选下拉使用 mist-layer，输入可一键清空并查询', async ({ page }) => {
+  await page.goto('/#/orders')
+  const keyword = page.getByPlaceholder('搜索订单编号、客户或商品')
+  const details = page.getByRole('button', { name: /^查看订单详情 / })
+  await expect(details.first()).toBeVisible()
+  const initialCount = await details.count()
+  await page.locator('.order-search .ant-select').first().click()
+  const dropdown = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
+  await expect(dropdown).toBeVisible()
+  await expect(dropdown).toContainClass('mist-layer')
+  await page.keyboard.press('Escape')
+  const id = (await details.first().getAttribute('aria-label'))!.split(' ').at(-1)!
+  await keyword.fill(id)
+  await keyword.hover()
+  await page.locator('.order-search .ant-input-clear-icon').click()
+  await expect(keyword).toHaveValue('')
+  await keyword.fill(id)
+  await page.getByRole('button', { name: /查\s*询/ }).click()
+  await expect(details).toHaveCount(1)
+  await keyword.hover()
+  await page.locator('.order-search .ant-input-clear-icon').click()
+  await page.getByRole('button', { name: /查\s*询/ }).click()
+  await expect(details).toHaveCount(initialCount)
+})
+
 test('订单筛选、CSV 内容、详情深链与状态变更使用相同数据', async ({ page }) => {
   await page.goto('/#/orders')
   const details = page.getByRole('button', { name: /^查看订单详情 / })
+  await expect(details.first()).toBeVisible()
   const id = (await details.first().getAttribute('aria-label'))!.split(' ').at(-1)!
   await page.getByPlaceholder('搜索订单编号、客户或商品').fill(id)
   await page.getByRole('button', { name: /查\s*询/ }).click()
@@ -26,6 +52,9 @@ test('订单筛选、CSV 内容、详情深链与状态变更使用相同数据'
 test('添加成员校验、纠正、移除', async ({ page }) => {
   await page.goto('/#/team')
   await page.getByRole('button', { name: '添加成员' }).click()
+  const editor = page.locator('.mist-root').getByRole('dialog', { name: '添加成员' })
+  await expect(editor).toBeVisible()
+  await expect(editor).toContainClass('mist-layer')
   await page.getByRole('button', { name: '保存成员' }).click()
   await expect(page.getByText('请输入有效的邮箱地址。')).toBeVisible()
   await page.locator('#member-name').fill('书宁')
@@ -40,6 +69,7 @@ test('未知地址停留在说明页，而不是回到概览', async ({ page }) 
   await page.goto('/#/missing-page')
   await expect(page).toHaveURL(/missing-page/)
   await expect(page.getByRole('heading', { name: '没有这个页面' })).toBeVisible()
+  await expect(page.locator('.mistora-breadcrumb strong')).toHaveText('没有这个页面')
 })
 
 test('组件目录展示当前发行包中的全部组件，并按用途搜索', async ({ page }) => {

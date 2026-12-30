@@ -1,5 +1,30 @@
 import { expect, test } from '@playwright/test'
 
+test('窄屏导出后通知仍在且不挡住打开导航', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: '导出订单' }).click()
+  const notice = page.locator('.ant-notification-notice')
+  await expect(notice).toBeVisible()
+  await expect(notice).toContainText('订单已导出')
+  await page.getByRole('button', { name: '打开导航' }).click()
+  await expect(page.getByRole('dialog', { name: '侧边栏' })).toBeVisible()
+  await expect(notice).toBeVisible()
+  await notice.locator('.ant-notification-notice-close').click()
+  await expect(notice).toHaveCount(0)
+  await page.setViewportSize({ width: 1280, height: 844 })
+  await expect(page.locator('.ant-notification-notice')).toHaveCount(0)
+})
+
+test('首页导出成功只走通知中心，不再叠加页面 toast', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '导出订单' }).click()
+  await expect(page.getByText('订单已导出')).toBeVisible()
+  await expect(page.locator('.dashboard-toast')).toHaveCount(0)
+  await page.getByRole('button', { name: /通知/ }).click()
+  await expect(page.locator('#mistora-alerts-menu')).toContainText('订单已导出')
+})
+
 test('切换报表周期、渠道明细与趋势图键盘查看', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: /近 7 天/ }).click()

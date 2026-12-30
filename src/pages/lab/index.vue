@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Activity, Columns3, Database, Play, Search, Square, Zap } from '@lucide/vue'
-import { Button as AButton, Input as AInput, Select as ASelect } from 'ant-design-vue'
-import { GlassCard, VirtualTable } from '@mistora/ui'
+import { Button as AButton, Input as AInput } from 'ant-design-vue'
+import { GlassCard, Select, VirtualTable } from '@mistora/ui'
 import { aggregateCents, type ComputeMode } from '@/compute'
 import { debounce } from '@/utils/timing'
 import PageHeading from '../shared/PageHeading.vue'
@@ -158,7 +158,7 @@ function engineNote(mode: ComputeMode) {
         <a-input v-model:value="keyword" aria-label="搜索样本" placeholder="搜索编号、名称或区域" allow-clear>
           <template #prefix><Search :size="15" /></template>
         </a-input>
-        <a-select v-model:value="segment" aria-label="筛选样本级别" :options="segmentOptions" placeholder="全部级别" allow-clear />
+        <Select v-model:value="segment" aria-label="筛选样本级别" :options="segmentOptions" placeholder="全部级别" allow-clear />
         <span class="match-count">匹配 {{ countFormat.format(rows.length) }} 行</span>
       </div>
       <div ref="tableHost" class="virtual-host">

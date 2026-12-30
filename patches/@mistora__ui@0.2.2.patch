@@ -1,0 +1,873 @@
+diff --git a/dist/MistProvider.vue.js b/dist/MistProvider.vue.js
+index 3a55baf..2d6e200 100644
+--- a/dist/MistProvider.vue.js
++++ b/dist/MistProvider.vue.js
+@@ -1,6 +1,6 @@
+-import { defineComponent as c, provide as n, computed as a, openBlock as f, createBlock as u, unref as p, withCtx as h, createElementVNode as b, mergeProps as y, renderSlot as g } from "vue";
++import { defineComponent as n, provide as d, computed as a, openBlock as f, createBlock as u, unref as p, withCtx as h, createElementVNode as b, mergeProps as y, renderSlot as g } from "vue";
+ import { theme as m, ConfigProvider as k } from "ant-design-vue";
+-import { layerTheme as x } from "./surface.js";
+-const v = ["data-theme", "data-glass"], A = /* @__PURE__ */ c({
++import { layerTheme as x, layerBlur as v } from "./surface.js";
++const T = ["data-theme", "data-glass"], A = /* @__PURE__ */ n({
+   inheritAttrs: !1,
+   __name: "MistProvider",
+@@ -13,7 +13,7 @@ const v = ["data-theme", "data-glass"], A = /* @__PURE__ */ c({
+   },
+   setup(o) {
+-    const e = o;
+-    n(x, a(() => `mist-layer-${e.mode}${e.glass ? "" : " mist-layer-solid"}`));
+-    const r = (t, d, s) => Number.isFinite(t) ? Math.min(d, Math.max(0, t)) : s, i = a(() => {
++    const e = o, r = (t, l, c) => Number.isFinite(t) ? Math.min(l, Math.max(0, t)) : c;
++    d(x, a(() => `mist-layer-${e.mode}${e.glass ? "" : " mist-layer-solid"}`)), d(v, a(() => e.glass ? r(e.blur, 100, 20) : 0));
++    const s = a(() => {
+       const t = e.mode === "dark" ? 0.78 : 0.72;
+       return {
+@@ -22,5 +22,5 @@ const v = ["data-theme", "data-glass"], A = /* @__PURE__ */ c({
+         "--mist-opacity": r(e.opacity ?? t, 1, t)
+       };
+-    }), l = a(() => ({
++    }), i = a(() => ({
+       algorithm: e.mode === "dark" ? m.darkAlgorithm : m.defaultAlgorithm,
+       token: {
+@@ -34,5 +34,5 @@ const v = ["data-theme", "data-glass"], A = /* @__PURE__ */ c({
+       }
+     }));
+-    return (t, d) => (f(), u(p(k), { theme: l.value }, {
++    return (t, l) => (f(), u(p(k), { theme: i.value }, {
+       default: h(() => [
+         b("div", y(t.$attrs, {
+@@ -40,8 +40,8 @@ const v = ["data-theme", "data-glass"], A = /* @__PURE__ */ c({
+           "data-theme": o.mode,
+           "data-glass": o.glass,
+-          style: i.value
++          style: s.value
+         }), [
+           g(t.$slots, "default")
+-        ], 16, v)
++        ], 16, T)
+       ]),
+       _: 3
+diff --git a/dist/VirtualList.vue.js b/dist/VirtualList.vue.js
+index 63af3a3..3e7e968 100644
+--- a/dist/VirtualList.vue.js
++++ b/dist/VirtualList.vue.js
+@@ -1,8 +1,9 @@
+-import { defineComponent as x, ref as g, openBlock as i, createElementBlock as s, normalizeStyle as r, unref as m, Fragment as v, renderList as p, renderSlot as d, createTextVNode as u, toDisplayString as k } from "vue";
++import { defineComponent as g, ref as v, openBlock as i, createElementBlock as s, normalizeStyle as r, unref as a, Fragment as p, renderList as k, renderSlot as u, createTextVNode as c, toDisplayString as z } from "vue";
++import { sizeInPixels as n } from "./performance/dimensions.js";
+ import { useFixedRows as $ } from "./virtual.js";
+-const z = ["aria-posinset", "aria-setsize"], S = {
++const S = ["aria-posinset", "aria-setsize"], E = {
+   key: 1,
+   class: "mist-virtual-empty"
+-}, b = /* @__PURE__ */ x({
++}, F = /* @__PURE__ */ g({
+   __name: "VirtualList",
+   props: {
+@@ -13,17 +14,17 @@ const z = ["aria-posinset", "aria-setsize"], S = {
+     itemKey: {}
+   },
+-  setup(t, { expose: c }) {
+-    const l = t, a = g(null), { rows: h, totalSize: y, scrollToIndex: f } = $({
++  setup(t, { expose: h }) {
++    const l = t, o = v(null), { rows: f, totalSize: x, scrollToIndex: y } = $({
+       items: () => l.items,
+-      rowHeight: () => l.rowHeight,
+-      overscan: () => l.overscan,
++      rowHeight: () => n(l.rowHeight),
++      overscan: () => n(l.overscan, 0),
+       key: () => l.itemKey,
+-      scrollElement: a
++      scrollElement: o
+     });
+-    return c({ scrollToIndex: f }), (n, o) => (i(), s("div", {
++    return h({ scrollToIndex: y }), (m, d) => (i(), s("div", {
+       ref_key: "scrollElement",
+-      ref: a,
++      ref: o,
+       class: "mist-virtual mist-virtual-list",
+-      style: r({ height: `${t.height}px` }),
++      style: r({ height: `${a(n)(t.height)}px` }),
+       tabindex: "0",
+       role: "region",
+@@ -34,7 +35,7 @@ const z = ["aria-posinset", "aria-setsize"], S = {
+         class: "mist-virtual-space",
+         role: "list",
+-        style: r({ height: `${m(y)}px` })
++        style: r({ height: `${a(x)}px` })
+       }, [
+-        (i(!0), s(v, null, p(m(h), (e) => (i(), s("div", {
++        (i(!0), s(p, null, k(a(f), (e) => (i(), s("div", {
+           key: e.key,
+           class: "mist-virtual-row",
+@@ -45,14 +46,14 @@ const z = ["aria-posinset", "aria-setsize"], S = {
+           style: r({ height: `${e.size}px`, transform: `translateY(${e.start}px)` })
+         }, [
+-          d(n.$slots, "default", {
++          u(m.$slots, "default", {
+             item: t.items[e.index],
+             index: e.index
+           }, () => [
+-            u(k(t.items[e.index]), 1)
++            c(z(t.items[e.index]), 1)
+           ])
+-        ], 12, z))), 128))
+-      ], 4)) : (i(), s("div", S, [
+-        d(n.$slots, "empty", {}, () => [
+-          o[0] || (o[0] = u("暂无数据", -1))
++        ], 12, S))), 128))
++      ], 4)) : (i(), s("div", E, [
++        u(m.$slots, "empty", {}, () => [
++          d[0] || (d[0] = c("暂无数据", -1))
+         ])
+       ]))
+@@ -61,4 +62,4 @@ const z = ["aria-posinset", "aria-setsize"], S = {
+ });
+ export {
+-  b as default
++  F as default
+ };
+diff --git a/dist/VirtualTable.vue.js b/dist/VirtualTable.vue.js
+index 712ca70..fa0b8af 100644
+--- a/dist/VirtualTable.vue.js
++++ b/dist/VirtualTable.vue.js
+@@ -1,13 +1,14 @@
+-import { defineComponent as V, ref as x, computed as y, openBlock as r, createElementBlock as o, normalizeStyle as n, createElementVNode as c, Fragment as u, renderList as m, toDisplayString as f, unref as v, renderSlot as g, createTextVNode as b } from "vue";
+-import { useFixedRows as _, readField as p } from "./virtual.js";
+-const N = ["aria-rowcount", "aria-colcount"], z = {
++import { defineComponent as _, ref as y, computed as f, openBlock as r, createElementBlock as o, normalizeStyle as n, createElementVNode as c, Fragment as u, renderList as m, toDisplayString as g, unref as v, renderSlot as p, createTextVNode as b } from "vue";
++import { sizeInPixels as x } from "./performance/dimensions.js";
++import { useFixedRows as z, readField as k } from "./virtual.js";
++const N = ["aria-rowcount", "aria-colcount"], A = {
+   class: "mist-virtual-table-head mist-virtual-table-track",
+   role: "row",
+   "aria-rowindex": "1"
+-}, A = ["aria-rowindex"], C = {
++}, C = ["aria-rowindex"], D = {
+   key: 1,
+   class: "mist-virtual-empty mist-virtual-table-track",
+   role: "row"
+-}, D = ["aria-colspan"], F = 44, k = 120, B = /* @__PURE__ */ V({
++}, F = ["aria-colspan"], M = 44, S = 120, P = /* @__PURE__ */ _({
+   __name: "VirtualTable",
+   props: {
+@@ -19,23 +20,23 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+     overscan: { default: 6 }
+   },
+-  setup(i, { expose: S }) {
+-    const a = i, h = x(null), d = x(null), { rows: w, totalSize: $, scrollToIndex: H } = _({
++  setup(i, { expose: w }) {
++    const a = i, h = y(null), d = y(null), { rows: $, totalSize: I, scrollToIndex: H } = z({
+       items: () => a.dataSource,
+-      rowHeight: () => a.rowHeight,
+-      overscan: () => a.overscan,
++      rowHeight: () => x(a.rowHeight),
++      overscan: () => x(a.overscan, 0),
+       key: () => a.rowKey,
+       scrollElement: d
+-    }), I = y(() => ({
+-      height: `${a.height}px`,
++    }), E = f(() => ({
++      height: `${x(a.height)}px`,
+       "--mist-table-columns": a.columns.map(
+-        ({ width: e }) => e && e > 0 ? `${e}px` : `minmax(${k}px, 1fr)`
++        ({ width: e }) => e && e > 0 ? `${e}px` : `minmax(${S}px, 1fr)`
+       ).join(" ") || "1fr",
+-      "--mist-table-min-width": `${a.columns.reduce((e, { width: l }) => e + (l && l > 0 ? l : k), 0)}px`
+-    })), E = y(() => w.value.flatMap((e) => e.index >= a.dataSource.length ? [] : [{ ...e, record: a.dataSource[e.index] }])), L = (e) => e == null ? "—" : String(e);
+-    function T() {
++      "--mist-table-min-width": `${a.columns.reduce((e, { width: l }) => e + (l && l > 0 ? l : S), 0)}px`
++    })), L = f(() => $.value.flatMap((e) => e.index >= a.dataSource.length ? [] : [{ ...e, record: a.dataSource[e.index] }])), T = (e) => e == null ? "—" : String(e);
++    function V() {
+       const e = h.value, l = d.value;
+       e && l && e.scrollLeft !== l.scrollLeft && (e.scrollLeft = l.scrollLeft);
+     }
+-    return S({ scrollToIndex: H }), (e, l) => (r(), o("div", {
++    return w({ scrollToIndex: H }), (e, l) => (r(), o("div", {
+       class: "mist-virtual mist-virtual-table",
+       role: "table",
+@@ -43,10 +44,10 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+       "aria-rowcount": i.dataSource.length + 1,
+       "aria-colcount": i.columns.length,
+-      style: n(I.value)
++      style: n(E.value)
+     }, [
+       c("div", {
+         class: "mist-virtual-table-head-frame",
+         role: "rowgroup",
+-        style: n({ height: `${F}px` })
++        style: n({ height: `${M}px` })
+       }, [
+         c("div", {
+@@ -55,10 +56,10 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+           class: "mist-virtual-table-head-viewport"
+         }, [
+-          c("div", z, [
++          c("div", A, [
+             (r(!0), o(u, null, m(i.columns, (t) => (r(), o("div", {
+               key: t.key ?? t.dataIndex,
+               role: "columnheader",
+               style: n({ textAlign: t.align })
+-            }, f(t.title), 5))), 128))
++            }, g(t.title), 5))), 128))
+           ])
+         ], 512)
+@@ -70,12 +71,12 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+         role: "rowgroup",
+         tabindex: "0",
+-        onScrollPassive: T
++        onScrollPassive: V
+       }, [
+         i.dataSource.length ? (r(), o("div", {
+           key: 0,
+           class: "mist-virtual-space mist-virtual-table-track",
+-          style: n({ height: `${v($)}px` })
++          style: n({ height: `${v(I)}px` })
+         }, [
+-          (r(!0), o(u, null, m(E.value, (t) => (r(), o("div", {
++          (r(!0), o(u, null, m(L.value, (t) => (r(), o("div", {
+             key: t.key,
+             class: "mist-virtual-row mist-virtual-table-row",
+@@ -90,23 +91,23 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+               style: n({ textAlign: s.align })
+             }, [
+-              g(e.$slots, "bodyCell", {
++              p(e.$slots, "bodyCell", {
+                 column: s,
+                 record: t.record,
+-                text: v(p)(t.record, s.dataIndex),
++                text: v(k)(t.record, s.dataIndex),
+                 index: t.index
+               }, () => [
+-                b(f(L(v(p)(t.record, s.dataIndex))), 1)
++                b(g(T(v(k)(t.record, s.dataIndex))), 1)
+               ])
+             ], 4))), 128))
+-          ], 12, A))), 128))
+-        ], 4)) : (r(), o("div", C, [
++          ], 12, C))), 128))
++        ], 4)) : (r(), o("div", D, [
+           c("div", {
+             role: "cell",
+             "aria-colspan": i.columns.length
+           }, [
+-            g(e.$slots, "empty", {}, () => [
++            p(e.$slots, "empty", {}, () => [
+               l[0] || (l[0] = b("暂无数据", -1))
+             ])
+-          ], 8, D)
++          ], 8, F)
+         ]))
+       ], 544)
+@@ -115,4 +116,4 @@ const N = ["aria-rowcount", "aria-colcount"], z = {
+ });
+ export {
+-  B as default
++  P as default
+ };
+diff --git a/dist/controls/Select.d.ts b/dist/controls/Select.d.ts
+new file mode 100644
+index 0000000..9bbc069
+--- /dev/null
++++ b/dist/controls/Select.d.ts
+@@ -0,0 +1,3 @@
++import { Select as AntSelect } from 'ant-design-vue';
++import { type MistControl } from './adapt';
++export declare const Select: MistControl<typeof AntSelect>;
+diff --git a/dist/controls/Select.js b/dist/controls/Select.js
+new file mode 100644
+index 0000000..383497a
+--- /dev/null
++++ b/dist/controls/Select.js
+@@ -0,0 +1,6 @@
++import { Select as e } from "ant-design-vue";
++import { adapt as t } from "./adapt.js";
++const a = /* @__PURE__ */ t("Select", e, "popupClassName");
++export {
++  a as Select
++};
+diff --git a/dist/controls/adapt.js b/dist/controls/adapt.js
+index 1e02788..02aa3a7 100644
+--- a/dist/controls/adapt.js
++++ b/dist/controls/adapt.js
+@@ -1,30 +1,41 @@
+-import { defineComponent as d, shallowRef as g, getCurrentInstance as A, mergeProps as C, normalizeClass as w, h as $ } from "vue";
+-import { useLayerClass as h } from "../surface.js";
+-function L(o) {
+-  const t = o.props;
+-  if (!(!t || typeof t != "object" || Array.isArray(t)))
+-    return t;
++import { defineComponent as w, shallowRef as C, getCurrentInstance as g, mergeProps as A, normalizeClass as $, h as b } from "vue";
++import { useLayerClass as h, useLayerBlur as y } from "../surface.js";
++function L(t) {
++  const n = t.props;
++  if (!(!n || typeof n != "object" || Array.isArray(n)))
++    return n;
+ }
+-function x(o, t, n) {
+-  const p = `mist-control mist-${o.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}`, a = n?.replace(/[A-Z]/g, (u) => `-${u.toLowerCase()}`);
+-  return d({
+-    name: `Mist${o}`,
++function N(t, n) {
++  const e = { "--mist-blur": `${n}px` };
++  return t ? Array.isArray(t) ? [...t, e] : typeof t == "object" ? { ...t, ...e } : e : e;
++}
++function _(t, n, e) {
++  const d = `mist-control mist-${t.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}`, a = e?.replace(/[A-Z]/g, (i) => `-${i.toLowerCase()}`);
++  return w({
++    name: `Mist${t}`,
+     // 使用原组件的属性定义，保留布尔转换、默认值和类型检查。
+-    props: L(t),
++    props: L(n),
+     inheritAttrs: !1,
+-    setup(u, { slots: f, expose: m }) {
+-      const r = g(null), l = n ? h() : null, v = A();
++    setup(i, { slots: f, expose: m }) {
++      const s = C(null), l = e ? h() : null, p = t === "Select" ? y() : null, v = g();
+       return m(new Proxy({}, {
+-        get(s, e) {
+-          if (e === "native") return r.value;
+-          const c = r.value, i = c?.[e];
+-          return typeof i == "function" ? i.bind(c) : i;
++        get(o, r) {
++          if (r === "native") return s.value;
++          const c = s.value, u = c?.[r];
++          return typeof u == "function" ? u.bind(c) : u;
+         },
+-        has(s, e) {
+-          return e === "native" || r.value != null && e in r.value;
++        has(o, r) {
++          return r === "native" || s.value != null && r in s.value;
+         }
+       })), () => {
+-        const s = { ...v?.vnode.props }, e = C({ class: p }, s, { ref: r });
+-        return n && a && l && (e[n] = w([s[n], s[a], l.value]), delete e[a]), $(t, e, f);
++        const o = { ...v?.vnode.props }, r = A({ class: d }, o, { ref: s });
++        return e && a && l && (r[e] = $([
++          o[e],
++          o[a],
++          // Ant Select 在 popupClassName 有值时会忽略已弃用的 dropdownClassName。
++          e === "popupClassName" ? o.dropdownClassName : void 0,
++          e === "popupClassName" ? o["dropdown-class-name"] : void 0,
++          l.value
++        ]), delete r[a]), p && (r.dropdownStyle = N(o.dropdownStyle ?? o["dropdown-style"], p.value), delete r["dropdown-style"]), b(n, r, f);
+       };
+     }
+@@ -32,4 +43,4 @@ function x(o, t, n) {
+ }
+ export {
+-  x as adapt
++  _ as adapt
+ };
+diff --git a/dist/controls/index.d.ts b/dist/controls/index.d.ts
+index 0e40f99..5a65309 100644
+--- a/dist/controls/index.d.ts
++++ b/dist/controls/index.d.ts
+@@ -8,5 +8,5 @@ export declare const Avatar: MistControl<typeof Ant.Avatar>;
+ export declare const Input: MistControl<typeof Ant.Input>;
+ export declare const InputNumber: MistControl<typeof Ant.InputNumber>;
+-export declare const Select: MistControl<typeof Ant.Select>;
++export { Select } from './Select';
+ export declare const Switch: MistControl<typeof Ant.Switch>;
+ export declare const Checkbox: MistControl<typeof Ant.Checkbox>;
+diff --git a/dist/controls/index.js b/dist/controls/index.js
+index ce616a5..7399ebf 100644
+--- a/dist/controls/index.js
++++ b/dist/controls/index.js
+@@ -1,34 +1,33 @@
+ import * as o from "ant-design-vue";
+ import { adapt as t } from "./adapt.js";
+-const a = /* @__PURE__ */ t("Button", o.Button), s = /* @__PURE__ */ t("Tag", o.Tag), n = /* @__PURE__ */ t("Badge", o.Badge), c = /* @__PURE__ */ t("Avatar", o.Avatar), r = /* @__PURE__ */ t("Input", o.Input), p = /* @__PURE__ */ t("InputNumber", o.InputNumber), i = /* @__PURE__ */ t("Select", o.Select, "popupClassName"), l = /* @__PURE__ */ t("Switch", o.Switch), m = /* @__PURE__ */ t("Checkbox", o.Checkbox), u = /* @__PURE__ */ t("RadioGroup", o.RadioGroup), P = /* @__PURE__ */ t("DatePicker", o.DatePicker, "popupClassName"), S = /* @__PURE__ */ t("RangePicker", o.RangePicker, "popupClassName"), C = /* @__PURE__ */ t("TimePicker", o.TimePicker, "popupClassName"), d = /* @__PURE__ */ t("Slider", o.Slider), g = /* @__PURE__ */ t("Cascader", o.Cascader, "popupClassName"), k = /* @__PURE__ */ t("Progress", o.Progress), N = /* @__PURE__ */ t("Statistic", o.Statistic), T = /* @__PURE__ */ t("Empty", o.Empty), b = /* @__PURE__ */ t("Skeleton", o.Skeleton), v = /* @__PURE__ */ t("Tabs", o.Tabs, "popupClassName"), w = /* @__PURE__ */ t("Pagination", o.Pagination), A = /* @__PURE__ */ t("Steps", o.Steps), h = /* @__PURE__ */ t("Alert", o.Alert), y = /* @__PURE__ */ t("Tooltip", o.Tooltip, "overlayClassName"), B = /* @__PURE__ */ t("Popover", o.Popover, "overlayClassName"), D = /* @__PURE__ */ t("Popconfirm", o.Popconfirm, "overlayClassName"), I = /* @__PURE__ */ t("Modal", o.Modal, "wrapClassName"), R = /* @__PURE__ */ t("Drawer", o.Drawer, "rootClassName"), f = /* @__PURE__ */ t("Spin", o.Spin);
++const e = /* @__PURE__ */ t("Button", o.Button), s = /* @__PURE__ */ t("Tag", o.Tag), n = /* @__PURE__ */ t("Badge", o.Badge), r = /* @__PURE__ */ t("Avatar", o.Avatar), c = /* @__PURE__ */ t("Input", o.Input), p = /* @__PURE__ */ t("InputNumber", o.InputNumber), i = /* @__PURE__ */ t("Switch", o.Switch), l = /* @__PURE__ */ t("Checkbox", o.Checkbox), m = /* @__PURE__ */ t("RadioGroup", o.RadioGroup), P = /* @__PURE__ */ t("DatePicker", o.DatePicker, "popupClassName"), u = /* @__PURE__ */ t("RangePicker", o.RangePicker, "popupClassName"), S = /* @__PURE__ */ t("TimePicker", o.TimePicker, "popupClassName"), d = /* @__PURE__ */ t("Slider", o.Slider), C = /* @__PURE__ */ t("Cascader", o.Cascader, "popupClassName"), g = /* @__PURE__ */ t("Progress", o.Progress), k = /* @__PURE__ */ t("Statistic", o.Statistic), N = /* @__PURE__ */ t("Empty", o.Empty), T = /* @__PURE__ */ t("Skeleton", o.Skeleton), b = /* @__PURE__ */ t("Tabs", o.Tabs, "popupClassName"), v = /* @__PURE__ */ t("Pagination", o.Pagination), w = /* @__PURE__ */ t("Steps", o.Steps), A = /* @__PURE__ */ t("Alert", o.Alert), h = /* @__PURE__ */ t("Tooltip", o.Tooltip, "overlayClassName"), y = /* @__PURE__ */ t("Popover", o.Popover, "overlayClassName"), B = /* @__PURE__ */ t("Popconfirm", o.Popconfirm, "overlayClassName"), D = /* @__PURE__ */ t("Modal", o.Modal, "wrapClassName"), I = /* @__PURE__ */ t("Drawer", o.Drawer, "rootClassName"), R = /* @__PURE__ */ t("Spin", o.Spin);
+ export {
+-  h as Alert,
+-  c as Avatar,
++  A as Alert,
++  r as Avatar,
+   n as Badge,
+-  a as Button,
+-  g as Cascader,
+-  m as Checkbox,
++  e as Button,
++  C as Cascader,
++  l as Checkbox,
+   P as DatePicker,
+-  R as Drawer,
+-  T as Empty,
+-  r as Input,
++  I as Drawer,
++  N as Empty,
++  c as Input,
+   p as InputNumber,
+-  I as Modal,
+-  w as Pagination,
+-  D as Popconfirm,
+-  B as Popover,
+-  k as Progress,
+-  u as RadioGroup,
+-  S as RangePicker,
+-  i as Select,
+-  b as Skeleton,
++  D as Modal,
++  v as Pagination,
++  B as Popconfirm,
++  y as Popover,
++  g as Progress,
++  m as RadioGroup,
++  u as RangePicker,
++  T as Skeleton,
+   d as Slider,
+-  f as Spin,
+-  N as Statistic,
+-  A as Steps,
+-  l as Switch,
+-  v as Tabs,
++  R as Spin,
++  k as Statistic,
++  w as Steps,
++  i as Switch,
++  b as Tabs,
+   s as Tag,
+-  C as TimePicker,
+-  y as Tooltip
++  S as TimePicker,
++  h as Tooltip
+ };
+diff --git a/dist/fields/FieldControl.vue.js b/dist/fields/FieldControl.vue.js
+index eee8a29..40c1655 100644
+--- a/dist/fields/FieldControl.vue.js
++++ b/dist/fields/FieldControl.vue.js
+@@ -1,5 +1,6 @@
+-import { defineComponent as f, openBlock as i, createBlock as n, unref as d, resolveDynamicComponent as c } from "vue";
+-import { Switch as r, Select as v, InputNumber as b, Input as u } from "ant-design-vue";
+-const y = /* @__PURE__ */ f({
++import { defineComponent as r, openBlock as i, createBlock as n, unref as d, resolveDynamicComponent as c } from "vue";
++import { Switch as f, InputNumber as m, Input as u } from "ant-design-vue";
++import { Select as v } from "../controls/Select.js";
++const w = /* @__PURE__ */ r({
+   __name: "FieldControl",
+   props: {
+@@ -11,5 +12,5 @@ const y = /* @__PURE__ */ f({
+   setup(e, { emit: o }) {
+     const t = o;
+-    return (m, l) => e.field.type === "switch" ? (i(), n(d(r), {
++    return (b, l) => e.field.type === "switch" ? (i(), n(d(f), {
+       key: 0,
+       checked: e.value === !0,
+@@ -24,5 +25,5 @@ const y = /* @__PURE__ */ f({
+       "allow-clear": e.allowClear,
+       "onUpdate:value": l[1] || (l[1] = (a) => t("changeValue", a))
+-    }, null, 8, ["value", "options", "placeholder", "disabled", "allow-clear"])) : e.field.type === "number" ? (i(), n(d(b), {
++    }, null, 8, ["value", "options", "placeholder", "disabled", "allow-clear"])) : e.field.type === "number" ? (i(), n(d(m), {
+       key: 2,
+       value: e.value,
+@@ -35,9 +36,10 @@ const y = /* @__PURE__ */ f({
+       placeholder: e.field.placeholder,
+       disabled: e.field.disabled,
++      "allow-clear": e.allowClear,
+       "onUpdate:value": l[3] || (l[3] = (a) => t("changeValue", a))
+-    }, null, 40, ["value", "placeholder", "disabled"]));
++    }, null, 40, ["value", "placeholder", "disabled", "allow-clear"]));
+   }
+ });
+ export {
+-  y as default
++  w as default
+ };
+diff --git a/dist/index.js b/dist/index.js
+index 5e29832..551f7eb 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1,24 +1,25 @@
+ import { default as e } from "./MistProvider.vue.js";
+-import { default as o } from "./GlassCard.vue.js";
++import { default as a } from "./GlassCard.vue.js";
+ import { default as l } from "./VirtualList.vue.js";
+ import { default as p } from "./VirtualTable.vue.js";
+ import { default as i } from "./ProTable.vue.js";
+ import { default as m } from "./ProForm.vue.js";
+-import { Alert as n, Avatar as P, Badge as c, Button as S, Cascader as T, Checkbox as g, DatePicker as b, Drawer as k, Empty as V, Input as h, InputNumber as v, Modal as C, Pagination as G, Popconfirm as M, Popover as N, Progress as y, RadioGroup as B, RangePicker as D, Select as w, Skeleton as A, Slider as F, Spin as I, Statistic as R, Steps as E, Switch as L, Tabs as U, Tag as j, TimePicker as q, Tooltip as z } from "./controls/index.js";
+-import { default as J } from "./feedback/Message.vue.js";
+-import { default as O } from "./feedback/Notification.vue.js";
+-import { default as W } from "./business/CopyText.vue.js";
+-import { default as Y } from "./interaction/GlassNav.vue.js";
+-import { default as _ } from "./interaction/NumberFlip.vue.js";
+-import { default as rr } from "./business/PermissionButton.vue.js";
+-import { default as er } from "./business/ProDescriptions.vue.js";
++import { Alert as n, Avatar as P, Badge as c, Button as S, Cascader as T, Checkbox as g, DatePicker as b, Drawer as k, Empty as V, Input as h, InputNumber as v, Modal as C, Pagination as G, Popconfirm as M, Popover as N, Progress as y, RadioGroup as B, RangePicker as D, Skeleton as w, Slider as A, Spin as F, Statistic as I, Steps as R, Switch as E, Tabs as L, Tag as U, TimePicker as j, Tooltip as q } from "./controls/index.js";
++import { default as H } from "./feedback/Message.vue.js";
++import { default as K } from "./feedback/Notification.vue.js";
++import { default as Q } from "./business/CopyText.vue.js";
++import { default as X } from "./interaction/GlassNav.vue.js";
++import { default as Z } from "./interaction/NumberFlip.vue.js";
++import { default as $ } from "./business/PermissionButton.vue.js";
++import { default as tr } from "./business/ProDescriptions.vue.js";
+ import { default as or } from "./business/ProSearch.vue.js";
+-import { default as lr } from "./business/ProUpload.vue.js";
+-import { default as pr } from "./interaction/SortableGrid.vue.js";
+-import { default as ir } from "./interaction/Spotlight.vue.js";
+-import { default as mr } from "./business/StatusTag.vue.js";
+-import { default as nr } from "./performance/VirtualMasonry.vue.js";
+-import { default as cr } from "./performance/VirtualSelect.vue.js";
+-import { default as Tr } from "./performance/VirtualTree.vue.js";
++import { default as fr } from "./business/ProUpload.vue.js";
++import { default as sr } from "./interaction/SortableGrid.vue.js";
++import { default as ur } from "./interaction/Spotlight.vue.js";
++import { default as dr } from "./business/StatusTag.vue.js";
++import { default as xr } from "./performance/VirtualMasonry.vue.js";
++import { default as Pr } from "./performance/VirtualSelect.vue.js";
++import { default as Sr } from "./performance/VirtualTree.vue.js";
++import { Select as gr } from "./controls/Select.js";
+ export {
+   n as Alert,
+@@ -28,47 +29,47 @@ export {
+   T as Cascader,
+   g as Checkbox,
+-  W as CopyText,
++  Q as CopyText,
+   b as DatePicker,
+   k as Drawer,
+   V as Empty,
+-  o as GlassCard,
+-  Y as GlassNav,
++  a as GlassCard,
++  X as GlassNav,
+   h as Input,
+   v as InputNumber,
+-  J as Message,
++  H as Message,
+   e as MistProvider,
+   C as Modal,
+-  O as Notification,
+-  _ as NumberFlip,
++  K as Notification,
++  Z as NumberFlip,
+   G as Pagination,
+-  rr as PermissionButton,
++  $ as PermissionButton,
+   M as Popconfirm,
+   N as Popover,
+-  er as ProDescriptions,
++  tr as ProDescriptions,
+   m as ProForm,
+   or as ProSearch,
+   i as ProTable,
+-  lr as ProUpload,
++  fr as ProUpload,
+   y as Progress,
+   B as RadioGroup,
+   D as RangePicker,
+-  w as Select,
+-  A as Skeleton,
+-  F as Slider,
+-  pr as SortableGrid,
+-  I as Spin,
+-  ir as Spotlight,
+-  R as Statistic,
+-  mr as StatusTag,
+-  E as Steps,
+-  L as Switch,
+-  U as Tabs,
+-  j as Tag,
+-  q as TimePicker,
+-  z as Tooltip,
++  gr as Select,
++  w as Skeleton,
++  A as Slider,
++  sr as SortableGrid,
++  F as Spin,
++  ur as Spotlight,
++  I as Statistic,
++  dr as StatusTag,
++  R as Steps,
++  E as Switch,
++  L as Tabs,
++  U as Tag,
++  j as TimePicker,
++  q as Tooltip,
+   l as VirtualList,
+-  nr as VirtualMasonry,
+-  cr as VirtualSelect,
++  xr as VirtualMasonry,
++  Pr as VirtualSelect,
+   p as VirtualTable,
+-  Tr as VirtualTree
++  Sr as VirtualTree
+ };
+diff --git a/dist/interaction/Spotlight.vue.js b/dist/interaction/Spotlight.vue.js
+index 8ad97a1..eb81a28 100644
+--- a/dist/interaction/Spotlight.vue.js
++++ b/dist/interaction/Spotlight.vue.js
+@@ -1,9 +1,9 @@
+-import { defineComponent as R, useTemplateRef as S, shallowRef as j, ref as F, useId as z, computed as w, watch as h, onMounted as K, onBeforeUnmount as P, nextTick as q, openBlock as n, createElementBlock as r, Fragment as T, createElementVNode as l, createBlock as H, unref as _, withCtx as G, withDirectives as J, vModelText as O, renderList as Q, withModifiers as W, renderSlot as V, toDisplayString as x, createCommentVNode as C, createTextVNode as d } from "vue";
+-import { Modal as X } from "ant-design-vue";
+-const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-controls", "aria-activedescendant", "placeholder"], ee = ["aria-label"], te = ["id", "aria-label", "aria-selected", "aria-disabled", "onMousemove", "onClick"], oe = { class: "mist-spotlight-command" }, le = { key: 0 }, ie = { key: 0 }, ne = {
+-  key: 1,
++import { defineComponent as j, useTemplateRef as S, shallowRef as z, ref as T, useId as K, computed as C, watch as v, onMounted as q, onBeforeUnmount as H, nextTick as O, openBlock as a, createElementBlock as u, Fragment as $, createElementVNode as l, createBlock as Y, unref as G, withCtx as J, withDirectives as Q, vModelText as W, renderList as X, withModifiers as Z, renderSlot as V, toDisplayString as I, createCommentVNode as m, createTextVNode as d } from "vue";
++import { Modal as _ } from "ant-design-vue";
++const ee = { class: "mist-spotlight-search" }, te = ["aria-expanded", "aria-activedescendant", "placeholder"], oe = ["aria-label"], le = ["id", "aria-label", "aria-selected", "aria-disabled", "onMousemove", "onClick"], ie = { class: "mist-spotlight-command" }, ne = { key: 0 }, se = { key: 0 }, re = {
++  key: 0,
+   class: "mist-spotlight-empty",
+   role: "status"
+-}, ae = /* @__PURE__ */ R({
++}, de = /* @__PURE__ */ j({
+   __name: "Spotlight",
+   props: {
+@@ -11,42 +11,48 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+     commands: {},
+     title: { default: "快捷指令" },
+-    placeholder: { default: "搜索指令…" }
++    placeholder: { default: "搜索指令…" },
++    maxResults: {}
+   },
+   emits: ["update:open", "select"],
+-  setup(s, { emit: A }) {
+-    const a = s, B = A, D = S("anchor"), y = S("search"), c = j(), p = F(""), i = F(), g = `${z()}-commands`;
++  setup(n, { emit: R }) {
++    const r = n, M = R, B = S("anchor"), b = S("search"), c = z(), p = T(""), i = T(), k = `${K()}-commands`;
+     let f = null;
+-    const E = (e) => e.normalize("NFKC").toLowerCase(), N = w(() => a.commands.map((e) => ({
++    const E = (e) => e.normalize("NFKC").toLowerCase(), A = C(() => r.commands.map((e) => ({
+       command: e,
+       text: E([e.label, e.description, e.group, ...e.keywords ?? []].join(" "))
+-    }))), u = w(() => {
+-      const e = E(p.value).trim().split(/\s+/).filter(Boolean);
+-      return N.value.filter(({ text: o }) => e.every((t) => o.includes(t))).map(({ command: o }) => o);
+-    }), k = w(() => u.value.filter((e) => !e.disabled)), m = (e) => `${g}-${encodeURIComponent(e)}`;
+-    h(k, (e) => {
++    }))), y = C(() => {
++      const e = r.maxResults;
++      if (e != null && Number.isFinite(e) && Math.floor(e) <= 0) return [];
++      const o = e == null || !Number.isFinite(e) ? Number.POSITIVE_INFINITY : Math.floor(e), t = E(p.value).trim().split(/\s+/).filter(Boolean), s = [];
++      for (const { command: x, text: L } of A.value)
++        if (t.every((P) => L.includes(P)) && (s.push(x), s.length >= o))
++          break;
++      return s;
++    }), h = C(() => y.value.filter((e) => !e.disabled)), g = (e) => `${k}-${encodeURIComponent(e)}`;
++    v(h, (e) => {
+       e.some((o) => o.id === i.value) || (i.value = e[0]?.id);
+     }, { immediate: !0 });
+-    function I() {
++    function N() {
+       const e = document.activeElement;
+       !f && e instanceof HTMLElement && e !== document.body && (f = e);
+     }
+-    function M() {
++    function D() {
+       const e = f;
+       f = null, e?.isConnected && e.focus({ preventScroll: !0 });
+     }
+-    K(() => {
+-      c.value = D.value?.closest(".mist-root") ?? document.body, a.open && I();
+-    }), P(M), h(() => a.open, async (e) => {
+-      !c.value || !e || (I(), p.value = "", i.value = k.value[0]?.id, await q(), a.open && y.value?.focus({ preventScroll: !0 }));
+-    }, { flush: "sync" }), h(() => a.open, (e) => {
+-      e || M();
+-    }, { flush: "post" }), h(y, (e) => {
+-      a.open && e?.focus({ preventScroll: !0 });
++    q(() => {
++      c.value = B.value?.closest(".mist-root") ?? document.body, r.open && N();
++    }), H(D), v(() => r.open, async (e) => {
++      !c.value || !e || (N(), p.value = "", i.value = h.value[0]?.id, await O(), r.open && b.value?.focus({ preventScroll: !0 }));
++    }, { flush: "sync" }), v(() => r.open, (e) => {
++      e || D();
++    }, { flush: "post" }), v(b, (e) => {
++      r.open && e?.focus({ preventScroll: !0 });
+     });
+-    function b() {
+-      B("update:open", !1);
++    function w() {
++      M("update:open", !1);
+     }
+-    function $(e) {
+-      e.disabled || (B("select", e), b());
++    function F(e) {
++      e.disabled || (M("select", e), w());
+     }
+     function U(e) {
+@@ -56,34 +62,34 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+       }
+       if (e.key === "Escape") {
+-        e.preventDefault(), e.stopPropagation(), b();
++        e.preventDefault(), e.stopPropagation(), w();
+         return;
+       }
+-      const o = k.value, t = o.findIndex((L) => L.id === i.value);
+-      if (e.key === "Enter" && t >= 0 && (e.preventDefault(), $(o[t])), e.key !== "ArrowDown" && e.key !== "ArrowUp" || (e.preventDefault(), !o.length)) return;
+-      const v = t < 0 ? e.key === "ArrowDown" ? 0 : o.length - 1 : (t + (e.key === "ArrowDown" ? 1 : -1) + o.length) % o.length;
+-      i.value = o[v].id, document.getElementById(m(o[v].id))?.scrollIntoView?.({ block: "nearest" });
++      const o = h.value, t = o.findIndex((x) => x.id === i.value);
++      if (e.key === "Enter" && t >= 0 && (e.preventDefault(), F(o[t])), e.key !== "ArrowDown" && e.key !== "ArrowUp" || (e.preventDefault(), !o.length)) return;
++      const s = t < 0 ? e.key === "ArrowDown" ? 0 : o.length - 1 : (t + (e.key === "ArrowDown" ? 1 : -1) + o.length) % o.length;
++      i.value = o[s].id, document.getElementById(g(o[s].id))?.scrollIntoView?.({ block: "nearest" });
+     }
+-    return (e, o) => (n(), r(T, null, [
++    return (e, o) => (a(), u($, null, [
+       l("span", {
+         ref_key: "anchor",
+-        ref: D,
++        ref: B,
+         hidden: "",
+         "aria-hidden": "true"
+       }, null, 512),
+-      c.value ? (n(), H(_(X), {
++      c.value ? (a(), Y(G(_), {
+         key: 0,
+-        open: s.open,
+-        title: s.title,
++        open: n.open,
++        title: n.title,
+         "get-container": c.value,
+         footer: null,
+         width: 640,
+         "focus-trigger-after-close": !1,
+-        "wrap-props": { "aria-modal": s.open || void 0, inert: !s.open || void 0 },
++        "wrap-props": { "aria-modal": n.open || void 0, inert: !n.open || void 0 },
+         "wrap-class-name": "mist-spotlight",
+         "destroy-on-close": "",
+-        onCancel: b
++        onCancel: w
+       }, {
+-        default: G(() => [
+-          l("div", Y, [
++        default: J(() => [
++          l("div", ee, [
+             o[2] || (o[2] = l("svg", {
+               viewBox: "0 0 24 24",
+@@ -102,7 +108,7 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+               l("path", { d: "m15.5 15.5 4 4" })
+             ], -1)),
+-            J(l("input", {
++            Q(l("input", {
+               ref_key: "search",
+-              ref: y,
++              ref: b,
+               "onUpdate:modelValue": o[0] || (o[0] = (t) => p.value = t),
+               type: "text",
+@@ -110,23 +116,22 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+               "aria-label": "搜索指令",
+               "aria-autocomplete": "list",
+-              "aria-expanded": u.value.length > 0,
+-              "aria-controls": u.value.length ? g : void 0,
+-              "aria-activedescendant": i.value === void 0 ? void 0 : m(i.value),
+-              placeholder: s.placeholder,
++              "aria-expanded": n.open,
++              "aria-controls": k,
++              "aria-activedescendant": i.value !== void 0 && h.value.some((t) => t.id === i.value) ? g(i.value) : void 0,
++              placeholder: n.placeholder,
+               autocomplete: "off",
+               onKeydown: U
+-            }, null, 40, Z), [
+-              [O, p.value]
++            }, null, 40, te), [
++              [W, p.value]
+             ])
+           ]),
+-          u.value.length ? (n(), r("ul", {
+-            key: 0,
+-            id: g,
++          l("ul", {
++            id: k,
+             class: "mist-spotlight-list",
+             role: "listbox",
+-            "aria-label": s.title
++            "aria-label": n.title
+           }, [
+-            (n(!0), r(T, null, Q(u.value, (t) => (n(), r("li", {
+-              id: m(t.id),
++            (a(!0), u($, null, X(y.value, (t) => (a(), u("li", {
++              id: g(t.id),
+               key: t.id,
+               class: "mist-spotlight-option",
+@@ -135,8 +140,8 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+               "aria-selected": t.id === i.value,
+               "aria-disabled": t.disabled || void 0,
+-              onMousemove: (v) => !t.disabled && (i.value = t.id),
+-              onMousedown: o[1] || (o[1] = W(() => {
++              onMousemove: (s) => !t.disabled && (i.value = t.id),
++              onMousedown: o[1] || (o[1] = Z(() => {
+               }, ["prevent"])),
+-              onClick: (v) => $(t)
++              onClick: (s) => F(t)
+             }, [
+               V(e.$slots, "command", {
+@@ -144,12 +149,13 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+                 active: t.id === i.value
+               }, () => [
+-                l("span", oe, [
+-                  l("span", null, x(t.label), 1),
+-                  t.description ? (n(), r("small", le, x(t.description), 1)) : C("", !0)
++                l("span", ie, [
++                  l("span", null, I(t.label), 1),
++                  t.description ? (a(), u("small", ne, I(t.description), 1)) : m("", !0)
+                 ]),
+-                t.shortcut ? (n(), r("kbd", ie, x(t.shortcut), 1)) : C("", !0)
++                t.shortcut ? (a(), u("kbd", se, I(t.shortcut), 1)) : m("", !0)
+               ])
+-            ], 40, te))), 128))
+-          ], 8, ee)) : (n(), r("div", ne, [
++            ], 40, le))), 128))
++          ], 8, oe),
++          y.value.length ? m("", !0) : (a(), u("div", re, [
+             V(e.$slots, "empty", {}, () => [
+               o[3] || (o[3] = d("未找到相关指令。试试其他关键词。", -1))
+@@ -174,9 +180,9 @@ const Y = { class: "mist-spotlight-search" }, Z = ["aria-expanded", "aria-contro
+         ]),
+         _: 3
+-      }, 8, ["open", "title", "get-container", "wrap-props"])) : C("", !0)
++      }, 8, ["open", "title", "get-container", "wrap-props"])) : m("", !0)
+     ], 64));
+   }
+ });
+ export {
+-  ae as default
++  de as default
+ };
+diff --git a/dist/interaction/types.d.ts b/dist/interaction/types.d.ts
+index 58ca4aa..678585c 100644
+--- a/dist/interaction/types.d.ts
++++ b/dist/interaction/types.d.ts
+@@ -25,4 +25,5 @@ export interface SpotlightProps {
+     title?: string;
+     placeholder?: string;
++    maxResults?: number;
+ }
+ export type SortableGridKey = string | number;
+diff --git a/dist/surface.d.ts b/dist/surface.d.ts
+index f867abb..be16d2e 100644
+--- a/dist/surface.d.ts
++++ b/dist/surface.d.ts
+@@ -2,3 +2,5 @@ import { type ComputedRef, type InjectionKey } from 'vue';
+ /** Ant 的弹层通常挂在 body 上，不能依赖页面内 .mist-root 的层叠关系。 */
+ export declare const layerTheme: InjectionKey<ComputedRef<string>>;
++export declare const layerBlur: InjectionKey<ComputedRef<number>>;
+ export declare function useLayerClass(): ComputedRef<string>;
++export declare function useLayerBlur(): ComputedRef<number>;
+diff --git a/dist/surface.js b/dist/surface.js
+index 7457aa5..4fae9c6 100644
+--- a/dist/surface.js
++++ b/dist/surface.js
+@@ -1,10 +1,16 @@
+-import { inject as t, computed as l } from "vue";
+-const m = /* @__PURE__ */ Symbol("mist-layer-theme");
++import { inject as l, computed as r } from "vue";
++const t = /* @__PURE__ */ Symbol("mist-layer-theme"), u = /* @__PURE__ */ Symbol("mist-layer-blur");
++function m() {
++  const e = l(t, null);
++  return r(() => `mist-layer ${e?.value ?? "mist-layer-light"}`);
++}
+ function o() {
+-  const e = t(m, null);
+-  return l(() => `mist-layer ${e?.value ?? "mist-layer-light"}`);
++  const e = l(u, null);
++  return r(() => e?.value ?? 20);
+ }
+ export {
+-  m as layerTheme,
+-  o as useLayerClass
++  u as layerBlur,
++  t as layerTheme,
++  o as useLayerBlur,
++  m as useLayerClass
+ };

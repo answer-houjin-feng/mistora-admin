@@ -8,14 +8,14 @@ Vue 3 · TypeScript · Vite · Pinia · Vue Router · Ant Design Vue · Mistora 
 
 ## 运行
 
-使用 Node.js 24 和 pnpm 10。以下命令只需要当前仓库，不需要同时克隆组件库。
+使用 Node.js 24。安装和脚本请用 `corepack pnpm`，或确认当前就是项目指定的 pnpm 10（见 `packageManager`）。pnpm 11 会忽略现有补丁字段，不要用它安装或运行本仓库。以下命令只需要当前仓库，不需要同时克隆组件库。
 
 ```sh
 corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-打开 `http://localhost:5173`。如果已有 pnpm，命令中的 `corepack pnpm` 可以直接写成 `pnpm`。
+打开 `http://localhost:5173`。只有在 `pnpm -v` 显示 10.x 时，才可以把命令中的 `corepack pnpm` 写成 `pnpm`。
 
 ### 建议先体验这些操作
 
@@ -53,17 +53,19 @@ export function listOrders(signal: AbortSignal) {
 
 组件库由 npm 安装，版本固定在 `package.json` 和 `pnpm-lock.yaml`。业务页面从 `@mistora/ui` 导入组件，入口加载 `@mistora/ui/style.css`，组件目录使用 `@mistora/ui/catalog`。升级时用 `corepack pnpm add --save-exact @mistora/ui@版本号` 指定已发布版本，然后运行下方检查。
 
+当前 `@mistora/ui@0.2.2` 由 `patches/@mistora__ui@0.2.2.patch` 暂时带入命令中心检索上限、表单浮层等修复。等新版本覆盖这些修复后，再按标准方式移除对应补丁。接入只依赖当前仓库，不需要同时克隆组件库。
+
 ## 验证与部署
 
 ```sh
 corepack pnpm test
-corepack pnpm build
-corepack pnpm preview
 corepack pnpm exec playwright install chromium
 corepack pnpm test:e2e
 ```
 
-已安装 Google Chrome 可省略下载浏览器，改用 `PLAYWRIGHT_CHANNEL=chrome corepack pnpm test:e2e`。端到端测试会在独立端口启动生产预览。
+已安装 Google Chrome 可省略下载浏览器，改用 `PLAYWRIGHT_CHANNEL=chrome corepack pnpm test:e2e`。本地 `test:e2e` 会自动构建再跑 Playwright；CI 在独立的 `build` 步骤之后执行 `test:e2e:ci`，避免重复构建。端到端测试在独立端口 `4183` 启动生产预览。
+
+如需本地查看生产包，可在可选的 `pnpm build` 之后运行 `pnpm preview`。`preview` 会占用端口并持续运行，且需要已有 `dist/`，默认端口仍是 `4173`。
 
 部署 `dist/` 到静态服务器即可。路由使用 hash，资源采用相对路径。允许加载同源 Worker 与 `.wasm`，设置正确的 MIME 类型；WASM 不可用时由 Worker 执行 JavaScript，Worker 不可用时退回主线程。
 

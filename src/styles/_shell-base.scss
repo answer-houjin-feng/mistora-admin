@@ -68,6 +68,44 @@ body {
   outline-offset: 3px;
 }
 
+.mistora-skip-link {
+  position: absolute;
+  z-index: 30;
+  inset: 10px auto auto 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ms-popup);
+  color: var(--ms-ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: var(--ms-shadow);
+  transform: translateY(-160%);
+}
+
+.mistora-skip-link:focus,
+.mistora-skip-link:focus-visible {
+  transform: none;
+}
+
+.mistora-page:focus {
+  outline: none;
+}
+
+.mistora-page:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 4px;
+}
+
+.mistora-sidebar:focus {
+  outline: none;
+}
+
+.mistora-sidebar:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 3px;
+}
+
 .mist-root[data-theme="dark"] .mistora-shell {
   --ms-ink: #ecf2ff;
   --ms-muted: #a6b4d1;

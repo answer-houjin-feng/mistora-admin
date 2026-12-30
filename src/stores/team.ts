@@ -32,6 +32,9 @@ export const useTeamStore = defineStore('team', () => {
 
   function save(member: Omit<Member, 'id'> & { id?: number }) {
     requireManager()
+    if (member.id !== undefined && !members.value.some(item => item.id === member.id)) {
+      throw new Error('找不到该成员')
+    }
     const id = member.id ?? nextId++
     const next = { ...member, id }
     members.value = member.id === undefined

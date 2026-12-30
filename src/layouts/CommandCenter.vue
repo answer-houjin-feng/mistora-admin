@@ -15,7 +15,6 @@ const router = useRouter()
 const orders = useOrdersStore()
 const session = useSessionStore()
 const team = useTeamStore()
-const RECENT_ORDERS = 80
 
 const commands = computed<SpotlightCommand[]>(() => [
   ...props.items.map(item => ({
@@ -25,19 +24,19 @@ const commands = computed<SpotlightCommand[]>(() => [
     group: '页面',
     keywords: [item.path],
   })),
-  ...(session.can('orders:read') ? orders.rows.slice(0, RECENT_ORDERS).map(order => ({
-    id: `order:${order.id}`,
-    label: order.id,
-    description: `${order.customer} · ${order.product}`,
-    group: '订单',
-    keywords: [order.customer, order.product, order.channel, order.status],
-  })) : []),
   ...(session.can('team:manage') ? team.members.map(member => ({
     id: `member:${member.id}`,
     label: member.name,
     description: `${member.role} · ${member.email}`,
     group: '成员',
     keywords: [member.email, member.role],
+  })) : []),
+  ...(session.can('orders:read') ? orders.rows.map(order => ({
+    id: `order:${order.id}`,
+    label: order.id,
+    description: `${order.customer} · ${order.product}`,
+    group: '订单',
+    keywords: [order.customer, order.product, order.channel, order.status],
   })) : []),
 ])
 
@@ -52,6 +51,7 @@ function choose(command: SpotlightCommand) {
   <Spotlight
     v-model:open="open"
     :commands="commands"
+    :max-results="80"
     title="命令中心"
     placeholder="搜索页面、订单号或成员"
     @select="choose"

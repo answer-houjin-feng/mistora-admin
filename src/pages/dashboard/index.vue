@@ -71,16 +71,19 @@ function dismissRange(event: PointerEvent) {
 
 function exportReport() {
   if (!session.can('orders:export')) return
+  clearTimeout(messageTimeout)
   try {
-    if (filteredOrders.value.length) {
+    if (!filteredOrders.value.length) {
+      exportMessage.value = '所选日期内没有可导出的订单'
+    } else {
       exportOrders(filteredOrders.value)
       notices.push({ title: '订单已导出', description: `已导出 ${filteredOrders.value.length} 笔订单`, path: '/' })
+      exportMessage.value = ''
+      return
     }
-    exportMessage.value = filteredOrders.value.length ? `已导出 ${filteredOrders.value.length} 笔订单` : '所选日期内没有可导出的订单'
   } catch {
     exportMessage.value = '订单导出失败，请重试'
   }
-  clearTimeout(messageTimeout)
   messageTimeout = setTimeout(() => { exportMessage.value = '' }, 3200)
 }
 

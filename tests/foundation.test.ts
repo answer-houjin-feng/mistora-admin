@@ -41,6 +41,13 @@ describe('成员写入权限', () => {
     expect(team.members.some(row => row.id === member.id)).toBe(false)
   })
 
+  it('拒绝编辑不存在的成员，名单保持不变', () => {
+    const team = useTeamStore()
+    const before = team.members.map(item => ({ ...item }))
+    expect(() => team.save({ id: 99, name: '幽灵成员', email: 'ghost@example.com', role: '访客' })).toThrow('找不到该成员')
+    expect(team.members).toEqual(before)
+  })
+
   it.each(['新增', '编辑', '移除'])('切换为访客后不能%s成员', (action) => {
     const team = useTeamStore()
     const before = team.members.map(item => ({ ...item }))

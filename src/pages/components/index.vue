@@ -3,9 +3,9 @@ import { computed, reactive, ref } from 'vue'
 import { ArrowDown, ArrowUpRight, Layers3, SlidersHorizontal } from '@lucide/vue'
 import {
   Button as AButton, Checkbox as ACheckbox, Descriptions as ADescriptions, DescriptionsItem as ADescriptionsItem,
-  Drawer as ADrawer, Form as AForm, FormItem as AFormItem, Select as ASelect, Switch as ASwitch,
+  Form as AForm, FormItem as AFormItem, Switch as ASwitch,
 } from 'ant-design-vue'
-import { GlassCard, ProTable } from '@mistora/ui'
+import { Drawer, GlassCard, ProTable, Select } from '@mistora/ui'
 import PageHeading from '../shared/PageHeading.vue'
 import StatusBadge from '../shared/StatusBadge.vue'
 import ComponentCatalog from './ComponentCatalog.vue'
@@ -112,7 +112,7 @@ function saveExample() {
         </div>
         <a-form :model="draft" layout="vertical" class="setup-form" @finish="applyFilters">
           <a-form-item label="组件类别" html-for="example-level">
-            <a-select id="example-level" v-model:value="draft.level" :options="levelOptions" />
+            <Select id="example-level" v-model:value="draft.level" :options="levelOptions" />
           </a-form-item>
           <a-form-item>
             <a-checkbox v-model:checked="draft.enabledOnly">只显示已启用的组件</a-checkbox>
@@ -130,7 +130,7 @@ function saveExample() {
       </div>
     </section>
 
-    <a-drawer :open="Boolean(selected)" title="组件详情" width="min(420px, 100vw)" get-container=".mist-root" @close="selected = undefined">
+    <Drawer :open="Boolean(selected)" title="组件详情" width="min(420px, 100vw)" get-container=".mist-root" @close="selected = undefined">
       <template v-if="selected">
         <div class="drawer-intro">
           <span class="feature-icon"><Layers3 :size="17" /></span>
@@ -147,7 +147,7 @@ function saveExample() {
           <a-button type="primary" :disabled="draftEnabled === selected?.enabled" @click="saveExample">保存示例</a-button>
         </div>
       </template>
-    </a-drawer>
+    </Drawer>
   </section>
 </template>
 

@@ -17,8 +17,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0(vue@3.5.48(typescript@5.9.3))
       '@mistora/ui':
-        specifier: 0.2.3
-        version: 0.2.3(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
+        specifier: 0.2.4
+        version: 0.2.4(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       ant-design-vue:
         specifier: 4.2.6
         version: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))
@@ -274,8 +274,8 @@ packages:
     peerDependencies:
       vue: '>=3.0.1'
 
-  '@mistora/ui@0.2.3':
-    resolution: {integrity: sha512-H8ts+U43RW0ft1Nl03O01urO8uIAqRhYAE/7IY6R8XO6FV24Bqw85IvfZmObPKm6/zjkMcdpsoWoVio5NqoULg==}
+  '@mistora/ui@0.2.4':
+    resolution: {integrity: sha512-+Anm2JOwROKqk+WdEfZM/ClIewB+YHtWOvP/3h/1qeiQ9bmYJ6KsivWpvX8TT5lUABoH/hDiYpR79CY4qHbkkA==}
     peerDependencies:
       ant-design-vue: ^4.2.6
       vue: ^3.5.0
@@ -1403,7 +1403,7 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
-  '@mistora/ui@0.2.3(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
+  '@mistora/ui@0.2.4(ant-design-vue@4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       '@tanstack/vue-virtual': 3.14.4(vue@3.5.48(typescript@5.9.3))
       ant-design-vue: 4.2.6(patch_hash=cf1827904fb638ebdad156a2849d615af81aa4e2ac61d73df90db203731a631f)(vue@3.5.48(typescript@5.9.3))

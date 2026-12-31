@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.96.0",
-    "@mistora/ui": "0.2.3",
+    "@mistora/ui": "0.2.4",
     "ant-design-vue": "4.2.6",
     "axios": "^1.23.0",
     "pinia": "^3.0.4",

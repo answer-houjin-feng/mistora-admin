@@ -122,7 +122,7 @@ export function listOrders(signal: AbortSignal) {
 corepack pnpm add --save-exact @mistora/ui@x.y.z
 ```
 
-`@mistora/ui@0.2.3` 已包含命令中心检索和表单浮层的修复，不需要额外的组件库补丁，也不需要克隆组件库仓库。请保留 `ant-design-vue@4.2.6` 的无障碍补丁，详见下文「依赖补丁与第三方许可」。
+`@mistora/ui@0.2.4` 已包含命令中心检索和表单浮层的修复，不需要额外的组件库补丁，也不需要克隆组件库仓库。请保留 `ant-design-vue@4.2.6` 的无障碍补丁，详见下文「依赖补丁与第三方许可」。
 
 ## 测试与检查
 

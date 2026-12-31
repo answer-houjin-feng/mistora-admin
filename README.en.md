@@ -124,7 +124,7 @@ To upgrade, specify a published version with the command below, then run the che
 corepack pnpm add --save-exact @mistora/ui@x.y.z
 ```
 
-`@mistora/ui@0.2.3` already includes fixes for command palette search and form popups, so there's no extra library patch to apply and no need to clone the library repository. Keep the accessibility patch for `ant-design-vue@4.2.6`, which is covered under "Dependency patches and third-party licenses" below.
+`@mistora/ui@0.2.4` already includes fixes for command palette search and form popups, so there's no extra library patch to apply and no need to clone the library repository. Keep the accessibility patch for `ant-design-vue@4.2.6`, which is covered under "Dependency patches and third-party licenses" below.
 
 ## Testing
 
